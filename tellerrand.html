@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Tellerrand</title>
-<meta name="claude:search" content="Kalorientracker auf Deutsch, ähnlich wie Yazio. Man tippt, spricht oder fotografiert sein Essen, Claude schätzt Kalorien und Nährwerte, ein Teller zeigt, wie viel am Tag noch übrig ist. Auch Sport lässt sich eintragen. Dazu ein Rechner für den Tagesbedarf beim Abnehmen, Halten oder Zunehmen und ein Gewichtsverlauf. Gelber Tisch mit weißem Teller.">
+<meta name="claude:search" content="Kalorientracker auf Deutsch, ähnlich wie Yazio. Man tippt, spricht oder fotografiert sein Essen, Claude schätzt Kalorien und Nährwerte, ein Teller zeigt, wie viel am Tag noch übrig ist. Auch Sport lässt sich eintragen. Dazu ein Rechner für den Tagesbedarf beim Abnehmen, Halten oder Zunehmen und ein Gewichtsverlauf. Weißer Teller auf nachtblauem Tisch, startet immer im Nachtmodus.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#1b0e17);--ink:light-dark(#2b1420,#f8ecf2);--mut:light-dark(#6d5562,#c3a5b5);--line:light-dark(#eadfe5,#3d2534);
---table:light-dark(#ffd44a,#4a1237);--tink:light-dark(#2b1420,#fff);--tmut:light-dark(#5a4115,#e8bfd5);--track:light-dark(#e9b91f,#6d2a55);
---plate:light-dark(#fff,#f6edf1);--rim:light-dark(#f1e8dd,#dccbd4);--field:light-dark(#f7f1f4,#2b1824);
---go:light-dark(#a3154f,#ff7fb0);--goink:light-dark(#fff,#33071c);
---f:#f08a00;--m:#e5402a;--a:#7b2d6b;--s:#4c8c38;--b:#2f7de0;--h:Gabarito,"Trebuchet MS",sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+--bg:light-dark(#fff,#0b1326);--ink:light-dark(#0e1d3d,#eaf0fb);--mut:light-dark(#52607c,#a5b4d1);--line:light-dark(#dfe6f1,#223256);
+--table:light-dark(#7fb2ec,#14264f);--tink:light-dark(#0e1d3d,#fff);--tmut:light-dark(#1d3560,#b9cdf0);--track:light-dark(#5f97d8,#2b4580);
+--plate:light-dark(#fff,#eef2fa);--rim:light-dark(#e3eaf4,#cdd6e6);--field:light-dark(#eff4fb,#16213d);
+--go:light-dark(#1b3f8f,#8fb8ff);--goink:light-dark(#fff,#0a1836);
+--f:#f08a00;--m:#e5402a;--a:#7b2d6b;--s:#4c8c38;--b:#d8439f;--h:Gabarito,"Trebuchet MS",sans-serif}
+:root.hell{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
@@ -31,7 +31,7 @@ main{overflow-y:auto;overscroll-behavior:contain}
 .date{display:flex;justify-content:center;align-items:center;gap:4px}.date b{min-width:150px;text-align:center}
 .date button{padding:0 10px}.date button:disabled{opacity:.3}
 #plate{display:block;width:min(100%,430px);margin:0 auto 10px}
-#plate .n{font:800 58px var(--h);fill:#2b1420}#plate .u{font:600 17px Figtree,sans-serif;fill:#6d5562}
+#plate .n{font:800 58px var(--h);fill:#0e1d3d}#plate .u{font:600 17px Figtree,sans-serif;fill:#52607c}
 #plate .arc{transition:stroke-dasharray .5s}
 #mac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:460px;margin:auto;font-size:14px}
 #mac b{font-size:16px}.bar{height:8px;border-radius:8px;background:var(--track);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--tink)}
@@ -57,7 +57,7 @@ main{overflow-y:auto;overscroll-behavior:contain}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(140px + env(safe-area-inset-bottom,0px));margin:auto;width:fit-content;max-width:min(520px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:6px;z-index:5}
 #toast span{padding:9px 10px 9px 0}#toast button{font-weight:700;text-decoration:underline}
 dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:min(460px,calc(100% - 24px));padding:20px;max-height:92%}
-dialog::backdrop{background:#2b1420a0}
+dialog::backdrop{background:#050a18b0}
 label,legend{font-weight:600;font-size:15px;display:block}
 fieldset{border:0;padding:0;margin:0 0 18px}
 .in{width:100%;height:48px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;margin-top:4px;font-size:16px;font-weight:400}
@@ -112,6 +112,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
   <button class="pri" style="width:100%">Übernehmen</button>
  </form>
  <p class="mut">Gerechnet wird mit der Mifflin-St-Jeor-Formel und rund 7.700 kcal pro Kilo Körpergewicht. Das ist ein Startwert. Wenn sich dein Gewicht nach drei bis vier Wochen anders entwickelt, passe das Tagesziel um 100 bis 200 kcal an. In Schwangerschaft und Stillzeit, bei Krankheit oder Essstörungen bitte ärztlich abklären statt hier rechnen.</p>
+ <div class="btns" style="margin-bottom:12px"><button class="sec" id="mode">Heller Modus bis zum nächsten Öffnen</button></div>
  <claude-share></claude-share>
 </section>
 </main>
@@ -316,7 +317,7 @@ function drawDay(){
     arcs+=`<circle class="arc" cx="230" cy="160" r="116" fill="none" stroke="var(--${m})" stroke-width="34" stroke-dasharray="${n} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 230 160)"/>`;off+=n}
   const left=g?T-eat:0,big=g?Math.abs(left):eat,un=!g?'kcal gegessen':left>=0?'kcal übrig':'kcal drüber';
   $('plate').setAttribute('aria-label',fmt(big)+' '+un+(g?', '+fmt(eat)+' von '+fmt(T)+' gegessen':''));
-  $('plate').innerHTML=`<ellipse cx="238" cy="172" rx="148" ry="146" fill="#2b1420" opacity=".16"/><circle cx="230" cy="160" r="146" fill="var(--plate)"/><circle cx="230" cy="160" r="116" fill="none" stroke="var(--rim)" stroke-width="34"/>${arcs}<circle cx="230" cy="160" r="98" fill="var(--plate)"/><circle cx="230" cy="160" r="94" fill="none" stroke="var(--rim)" stroke-width="2"/>
+  $('plate').innerHTML=`<ellipse cx="238" cy="172" rx="148" ry="146" fill="#0e1d3d" opacity=".16"/><circle cx="230" cy="160" r="146" fill="var(--plate)"/><circle cx="230" cy="160" r="116" fill="none" stroke="var(--rim)" stroke-width="34"/>${arcs}<circle cx="230" cy="160" r="98" fill="var(--plate)"/><circle cx="230" cy="160" r="94" fill="none" stroke="var(--rim)" stroke-width="2"/>
   <g fill="var(--plate)"><path d="M28 60v52q0 16 11 20v128q0 9 7 9t7-9V132q11-4 11-20V60h-7v46h-7V60h-8v46h-7V60z"/><path d="M408 60q24 24 22 92v14h-8v94q0 9-7 9t-7-9z"/></g>
   <text class="n" x="230" y="170" text-anchor="middle">${fmt(big)}</text><text class="u" x="230" y="197" text-anchor="middle">${un}</text>${g?`<text class="u" x="230" y="112" text-anchor="middle" style="font-size:14px">${fmt(eat)} von ${fmt(T)}</text>`:''}`;
   $('cta').hidden=!!g||!S.ready;
@@ -485,6 +486,7 @@ const HASH={heute:'tagebuch',ver:'verlauf',ziel:'ziel'},history_=t=>{if(location
 const fromHash=()=>{const t=Object.keys(HASH).find(k=>HASH[k]===location.hash.slice(1));if(t&&t!==tab){tab=t;render()}};
 addEventListener('hashchange',fromHash);
 document.querySelector('nav').onclick=e=>{const t=e.target.dataset.t;if(t)go(t)};
+$('mode').onclick=()=>{$('mode').textContent=document.documentElement.classList.toggle('hell')?'Zurück zum Nachtmodus':'Heller Modus bis zum nächsten Öffnen'};
 $('cta').onclick=()=>go('ziel');
 $('prev').onclick=()=>{sel=plus(day(),-1);render()};$('next').onclick=()=>{sel=plus(day(),1);if(sel>=today())sel=null;render()};
 $('meals').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.add){pin=pin===b.dataset.add?null:b.dataset.add;drawDay();$('txt').focus()}else{const x=items(day()).find(i=>i.id===b.dataset.e);if(x)openEd(x,day())}};
