@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Tellerrand</title>
-<meta name="claude:search" content="Kalorientracker auf Deutsch, ähnlich wie Yazio. Man tippt, spricht oder fotografiert sein Essen, Claude schätzt Kalorien und Nährwerte, ein Teller zeigt, wie viel am Tag noch übrig ist. Auch Sport lässt sich eintragen. Dazu ein Rechner für den Tagesbedarf beim Abnehmen, Halten oder Zunehmen und ein Gewichtsverlauf. Weißer Teller auf nachtblauem Tisch, startet immer im Nachtmodus.">
+<meta name="claude:search" content="Kalorientracker auf Deutsch, ähnlich wie Yazio. Man tippt, spricht oder fotografiert sein Essen, Claude schätzt Kalorien und Nährwerte, ein Teller zeigt, wie viel am Tag noch übrig ist. Auch Sport lässt sich eintragen. Dazu ein Rechner für den Tagesbedarf beim Abnehmen, Halten oder Zunehmen und ein Gewichtsverlauf. Weißer Teller auf nachtblauem Tisch mit Verlauf ins Violette, startet immer im Nachtmodus.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
 <style>
 :root{color-scheme:dark;
 --bg:light-dark(#fff,#0b1326);--ink:light-dark(#0e1d3d,#eaf0fb);--mut:light-dark(#52607c,#a5b4d1);--line:light-dark(#dfe6f1,#223256);
---table:light-dark(#7fb2ec,#14264f);--tink:light-dark(#0e1d3d,#fff);--tmut:light-dark(#1d3560,#b9cdf0);--track:light-dark(#5f97d8,#2b4580);
+--table:light-dark(#c9bcf7,#14264f);--table2:light-dark(#f3c3de,#35206a);--tink:light-dark(#0e1d3d,#fff);--tmut:light-dark(#40306b,#b9cdf0);--track:light-dark(#b295de,#4d3d8c);
 --plate:light-dark(#fff,#eef2fa);--rim:light-dark(#e3eaf4,#cdd6e6);--field:light-dark(#eff4fb,#16213d);
---go:light-dark(#1b3f8f,#8fb8ff);--goink:light-dark(#fff,#0a1836);
+--go:light-dark(#7a2fb0,#d3a4ff);--goink:#fff;--grad:linear-gradient(135deg,#6a4be8,#c23585);
 --f:#f08a00;--m:#e5402a;--a:#7b2d6b;--s:#4c8c38;--b:#d8439f;--h:Gabarito,"Trebuchet MS",sans-serif}
 :root.hell{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -27,7 +27,7 @@ nav{display:flex}nav button{padding:0 11px;font-weight:600}
 nav [aria-current=page]{background:var(--tink);color:var(--table)}
 main{overflow-y:auto;overscroll-behavior:contain}
 .pad{padding:20px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px));max-width:760px;margin:auto}
-.tab{background:var(--table);color:var(--tink);padding:4px 16px 20px}
+.tab{background:linear-gradient(var(--table),var(--table2));color:var(--tink);padding:4px 16px 20px}
 .date{display:flex;justify-content:center;align-items:center;gap:4px}.date b{min-width:150px;text-align:center}
 .date button{padding:0 10px}.date button:disabled{opacity:.3}
 #plate{display:block;width:min(100%,430px);margin:0 auto 10px}
@@ -35,7 +35,7 @@ main{overflow-y:auto;overscroll-behavior:contain}
 #plate .arc{transition:stroke-dasharray .5s}
 #mac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:460px;margin:auto;font-size:14px}
 #mac b{font-size:16px}.bar{height:8px;border-radius:8px;background:var(--track);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--tink)}
-.cta{display:block;margin:0 auto 14px;background:var(--go);color:var(--goink);font-weight:700}
+.cta{display:block;margin:0 auto 14px;background:var(--grad) border-box;color:var(--goink);font-weight:700}
 .meal{border-bottom:1px solid var(--line);padding:8px 0}
 .meal>div{display:flex;align-items:center;gap:10px}.meal h2{font-size:20px;flex:1}
 .dot{width:14px;height:14px;border-radius:50%;flex:none}
@@ -53,7 +53,7 @@ main{overflow-y:auto;overscroll-behavior:contain}
 #form{display:flex;gap:8px}
 #form>input{flex:1;height:52px;border-radius:26px;border:2px solid var(--line);background:var(--bg);padding:0 18px;width:100%}
 .rnd{width:52px;height:52px;border-radius:50%;padding:0;display:grid;place-items:center;flex:none;background:var(--field)}
-.rnd.go{background:var(--go);color:var(--goink)}.rnd.on{background:var(--m);color:#fff;animation:p .8s infinite alternate}
+.rnd.go{background:var(--grad) border-box;color:var(--goink)}.rnd.on{background:var(--m);color:#fff;animation:p .8s infinite alternate}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(140px + env(safe-area-inset-bottom,0px));margin:auto;width:fit-content;max-width:min(520px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:6px;z-index:5}
 #toast span{padding:9px 10px 9px 0}#toast button{font-weight:700;text-decoration:underline}
 dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:min(460px,calc(100% - 24px));padding:20px;max-height:92%}
@@ -66,8 +66,8 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.seg label{flex:1 1 auto;position:relative;font-weight:500}
 .seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .seg span{display:grid;place-items:center;text-align:center;min-height:46px;padding:6px 12px;border-radius:12px;background:var(--field);border:2px solid transparent}
-.seg :checked+span{background:var(--go);color:var(--goink)}.seg :focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
-.pri{background:var(--go);color:var(--goink);font-weight:700;min-height:50px}.sec{background:var(--field);font-weight:600}
+.seg :checked+span{background:var(--grad) border-box;color:var(--goink)}.seg :focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.pri{background:var(--grad) border-box;color:var(--goink);font-weight:700;min-height:50px}.sec{background:var(--field);font-weight:600}
 .btns{display:flex;gap:8px;flex-wrap:wrap}.btns .pri{flex:1}
 #res{background:var(--table);color:var(--tink);border-radius:22px;padding:20px;margin-bottom:16px}
 #res strong{font:800 50px/1 var(--h);display:block}#res p{margin:8px 0 0}#res small{color:var(--tmut);font-size:15px}
