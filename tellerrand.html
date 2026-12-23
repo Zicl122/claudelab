@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Tellerrand</title>
-<meta name="claude:search" content="Kalorientracker auf Deutsch, ähnlich wie Yazio. Man tippt, spricht oder fotografiert sein Essen, Claude schätzt Kalorien und Nährwerte, ein Teller zeigt, wie viel am Tag noch übrig ist. Dazu ein Rechner für den Tagesbedarf beim Abnehmen, Halten oder Zunehmen und ein Gewichtsverlauf. Gelber Tisch mit weißem Teller.">
+<meta name="claude:search" content="Kalorientracker auf Deutsch, ähnlich wie Yazio. Man tippt, spricht oder fotografiert sein Essen, Claude schätzt Kalorien und Nährwerte, ein Teller zeigt, wie viel am Tag noch übrig ist. Auch Sport lässt sich eintragen. Dazu ein Rechner für den Tagesbedarf beim Abnehmen, Halten oder Zunehmen und ein Gewichtsverlauf. Gelber Tisch mit weißem Teller.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
 <style>
@@ -10,7 +10,7 @@
 --table:light-dark(#ffd44a,#4a1237);--tink:light-dark(#2b1420,#fff);--tmut:light-dark(#5a4115,#e8bfd5);--track:light-dark(#e9b91f,#6d2a55);
 --plate:light-dark(#fff,#f6edf1);--rim:light-dark(#f1e8dd,#dccbd4);--field:light-dark(#f7f1f4,#2b1824);
 --go:light-dark(#a3154f,#ff7fb0);--goink:light-dark(#fff,#33071c);
---f:#f08a00;--m:#e5402a;--a:#7b2d6b;--s:#4c8c38;--h:Gabarito,"Trebuchet MS",sans-serif}
+--f:#f08a00;--m:#e5402a;--a:#7b2d6b;--s:#4c8c38;--b:#2f7de0;--h:Gabarito,"Trebuchet MS",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -107,6 +107,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
   <fieldset id="ratef"><legend>Tempo pro Woche</legend><div class="seg" id="rateseg"></div></fieldset>
   <fieldset><legend>Geschlecht für die Formel</legend><div class="seg" id="sexseg"></div></fieldset>
   <fieldset><legend>Alltag und Sport zusammen</legend><div class="seg" id="palseg"></div></fieldset>
+  <fieldset><legend>Eingetragener Sport</legend><div class="seg" id="burnseg"></div><p class="mut" style="margin:6px 0 0">Hast du Sport oben schon mit eingerechnet, nimm „Nur anzeigen“. Sonst zählt er doppelt.</p></fieldset>
   <label style="margin-bottom:16px">Eigenes Tagesziel in kcal (optional)<input class="in" id="p-own" inputmode="numeric" placeholder="leer lassen für die Berechnung" autocomplete="off"></label>
   <button class="pri" style="width:100%">Übernehmen</button>
  </form>
@@ -116,16 +117,16 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 </main>
 <div id="comp">
  <div id="chips" aria-label="Schnell eintragen"></div>
- <form id="form"><button type="button" class="rnd" id="cam" aria-label="Foto vom Essen"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input id="txt" autocomplete="off" enterkeyhint="send" aria-label="Was hast du gegessen?"><button type="button" class="rnd go" id="mic" aria-label="Sprechen"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="rnd go" id="send" aria-label="Eintragen" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button></form>
+ <form id="form"><button type="button" class="rnd" id="cam" aria-label="Foto vom Essen"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input id="txt" autocomplete="off" enterkeyhint="send" aria-label="Essen oder Sport eintragen"><button type="button" class="rnd go" id="mic" aria-label="Sprechen"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="rnd go" id="send" aria-label="Eintragen" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button></form>
  <input type="file" id="file" accept="image/*" hidden>
 </div>
 <div id="toast" role="status" hidden><span></span><button></button></div>
 <dialog id="dlg" aria-label="Eintrag bearbeiten"><form id="ef">
  <div class="g"><label class="w">Was<input class="in" id="e-name" required maxlength="120" autocomplete="off"></label>
- <label>Menge in g oder ml<input class="in" id="e-g" inputmode="decimal" autocomplete="off"></label><label>kcal<input class="in" id="e-kcal" inputmode="numeric" required autocomplete="off"></label></div>
+ <label><span id="e-gl"></span><input class="in" id="e-g" inputmode="decimal" autocomplete="off"></label><label>kcal<input class="in" id="e-kcal" inputmode="numeric" required autocomplete="off"></label></div>
  <div class="btns" style="margin-bottom:16px" id="scale"></div>
- <div class="g g3"><label>Eiweiß g<input class="in" id="e-p" inputmode="decimal" autocomplete="off"></label><label>Kohlenh. g<input class="in" id="e-c" inputmode="decimal" autocomplete="off"></label><label>Fett g<input class="in" id="e-f" inputmode="decimal" autocomplete="off"></label></div>
- <fieldset><div class="seg" id="mealseg" role="group" aria-label="Mahlzeit"></div></fieldset>
+ <div class="g g3" id="e-mac"><label>Eiweiß g<input class="in" id="e-p" inputmode="decimal" autocomplete="off"></label><label>Kohlenh. g<input class="in" id="e-c" inputmode="decimal" autocomplete="off"></label><label>Fett g<input class="in" id="e-f" inputmode="decimal" autocomplete="off"></label></div>
+ <fieldset id="e-meal"><div class="seg" id="mealseg" role="group" aria-label="Mahlzeit"></div></fieldset>
  <div class="btns"><button type="button" class="sec" id="e-x">Abbrechen</button><button type="button" class="sec" id="e-del">Löschen</button><button class="pri">Speichern</button></div></form></dialog>
 <script>
 {
@@ -133,6 +134,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const fmt=(n,d=0)=>Number(n).toLocaleString('de-DE',{maximumFractionDigits:d});
 const num=s=>{const n=parseFloat(String(s).trim().replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(n)?n:NaN};
 const MEALS={f:'Frühstück',m:'Mittagessen',a:'Abendessen',s:'Snacks'};
+const SECT={...MEALS,b:'Sport'};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const toD=k=>{const[a,b,c]=k.split('-');return new Date(a,b-1,c)},plus=(k,n)=>{const d=toD(k);d.setDate(d.getDate()+n);return ymd(d)},today=()=>ymd(new Date());
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -223,6 +225,10 @@ Weißwein|80|0.1|2.5|0|200
 Aperol Spritz|75|0|8|0|250
 Olivenöl|884|0|0|100|10`.split('\n').map(l=>{const[n,k,p,c,f,g]=l.split('|');return{n,g:+g,k:+k*g/100,p:+p*g/100,c:+c*g/100,f:+f*g/100}});
 
+/* Sport: Zusatzverbrauch über Ruhe = (MET - 1) * kg * Stunden */
+const ACT=[['Spazieren',3.5],['Joggen',8.5],['Radfahren',7],['Krafttraining',5],['Schwimmen',6],['Wandern',6],['Yoga',2.5],['Fußball',7],['Tennis',7],['Rudern',7],['Crosstrainer',5],['Tanzen',5]];
+const acts=()=>{const kg=lastW()||S.prof?.kg||75;return ACT.map(([n,e])=>({n,m:'b',t:30,k:(e-1)*kg*.5,p:0,c:0,f:0}))};
+const credit=p=>p?p.burn??(p.pal>1.5?0:1):1;
 /* ---------- Bedarf ---------- */
 const PAL=[[1.35,'Büro, kaum Bewegung'],[1.5,'Etwas Bewegung'],[1.65,'Aktiv, 2–4× Sport'],[1.85,'Sehr aktiv, körperlich']];
 function calc(p,kg){
@@ -303,24 +309,24 @@ function draw(){
   if(tab==='heute')drawDay();else if(tab==='ver')drawHist();else drawRes()
 }
 function drawDay(){
-  const d=day(),l=items(d),g=goal(),eat=Math.round(sum(l,'k')),T=g?g.t:2000;
+  const d=day(),l=items(d),g=goal(),food=l.filter(x=>x.m!=='b'),eat=Math.round(sum(food,'k')),cr=credit(S.prof),plusK=Math.round(sum(l.filter(x=>x.m==='b'),'k')*cr),T=g?g.t+plusK:2000;
   $('dl').textContent=dname(d);$('next').disabled=d>=today();$('prev').disabled=d<=plus(today(),-KEEP);
   const C=2*Math.PI*116,scale=Math.max(T,eat);let off=0,arcs='';
   for(const m in MEALS){const k=sum(l.filter(x=>x.m===m),'k');if(!k)continue;const n=k/scale*C;
     arcs+=`<circle class="arc" cx="230" cy="160" r="116" fill="none" stroke="var(--${m})" stroke-width="34" stroke-dasharray="${n} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 230 160)"/>`;off+=n}
-  const left=g?g.t-eat:0,big=g?Math.abs(left):eat,un=!g?'kcal gegessen':left>=0?'kcal übrig':'kcal drüber';
-  $('plate').setAttribute('aria-label',fmt(big)+' '+un+(g?', '+fmt(eat)+' von '+fmt(g.t)+' gegessen':''));
+  const left=g?T-eat:0,big=g?Math.abs(left):eat,un=!g?'kcal gegessen':left>=0?'kcal übrig':'kcal drüber';
+  $('plate').setAttribute('aria-label',fmt(big)+' '+un+(g?', '+fmt(eat)+' von '+fmt(T)+' gegessen':''));
   $('plate').innerHTML=`<ellipse cx="238" cy="172" rx="148" ry="146" fill="#2b1420" opacity=".16"/><circle cx="230" cy="160" r="146" fill="var(--plate)"/><circle cx="230" cy="160" r="116" fill="none" stroke="var(--rim)" stroke-width="34"/>${arcs}<circle cx="230" cy="160" r="98" fill="var(--plate)"/><circle cx="230" cy="160" r="94" fill="none" stroke="var(--rim)" stroke-width="2"/>
   <g fill="var(--plate)"><path d="M28 60v52q0 16 11 20v128q0 9 7 9t7-9V132q11-4 11-20V60h-7v46h-7V60h-8v46h-7V60z"/><path d="M408 60q24 24 22 92v14h-8v94q0 9-7 9t-7-9z"/></g>
-  <text class="n" x="230" y="170" text-anchor="middle">${fmt(big)}</text><text class="u" x="230" y="197" text-anchor="middle">${un}</text>${g?`<text class="u" x="230" y="112" text-anchor="middle" style="font-size:14px">${fmt(eat)} von ${fmt(g.t)}</text>`:''}`;
+  <text class="n" x="230" y="170" text-anchor="middle">${fmt(big)}</text><text class="u" x="230" y="197" text-anchor="middle">${un}</text>${g?`<text class="u" x="230" y="112" text-anchor="middle" style="font-size:14px">${fmt(eat)} von ${fmt(T)}</text>`:''}`;
   $('cta').hidden=!!g||!S.ready;
   $('mac').innerHTML=[['p','Eiweiß'],['c','Kohlenhydr.'],['f','Fett']].map(([k,n])=>{const v=sum(l,k);return`<div>${n}<br><b>${fmt(v)}</b>${g?' / '+fmt(g[k]):''} g${g?`<div class="bar"><i style="width:${Math.min(100,v/g[k]*100)}%"></i></div>`:''}</div>`}).join('');
   const n=S.dead?'Die Verbindung zum Speicher ist weg. Lade die Seite neu, bevor du weiter einträgst.':S.slow&&!S.ready?'Deine Daten sind gerade nicht erreichbar. Was du siehst, kann veraltet sein.':S.local?'In dieser Ansicht werden deine Einträge nur in diesem Browser gespeichert.':S.ready?'':'Dein Tagebuch wird geladen …';
   $('note').hidden=!n;$('note').textContent=n;
   $('jobs').innerHTML=jobs.map(j=>`<div class="job ${j.err?'':'busy'}">${j.url?`<img alt="" src="${j.url}">`:''}<p>${esc(j.text||'Foto')}<small class="mut" style="display:block">${esc(j.err||'Wird geschätzt …')}</small></p>${j.err?`<button data-re="${j.id}">Nochmal</button><button data-man="${j.id}">Selbst eintragen</button>`:''}<button data-x="${j.id}">${j.err?'Weg':'Abbrechen'}</button></div>`).join('');
-  $('meals').innerHTML=Object.entries(MEALS).map(([m,n])=>{const r=l.filter(x=>x.m===m);return`<div class="meal"><div><i class="dot" style="background:var(--${m})"></i><h2>${n}</h2>${r.length?`<span class="num">${fmt(sum(r,'k'))} kcal</span>`:''}<button data-add="${m}" aria-label="${n} eintragen"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>${r.map(x=>`<button class="row" data-e="${esc(x.id)}"><span>${esc(x.n)}<small>${esc([x.a,x.g?fmt(x.g)+' g':'',x.h].filter(Boolean).join(' · '))}</small></span><b class="num">${fmt(x.k)}</b></button>`).join('')}</div>`}).join('');
+  $('meals').innerHTML=Object.entries(SECT).map(([m,n])=>{const r=l.filter(x=>x.m===m);return`<div class="meal"><div><i class="dot" style="background:var(--${m})"></i><h2>${n}${m==='b'&&r.length&&cr<1?`<small class="mut" style="font:14px Figtree,sans-serif;display:block">${cr?'halb angerechnet':'nicht angerechnet'}</small>`:''}</h2>${r.length?`<span class="num">${m==='b'?'+':''}${fmt(sum(r,'k'))} kcal</span>`:''}<button data-add="${m}" aria-label="${n} eintragen"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>${r.map(x=>`<button class="row" data-e="${esc(x.id)}"><span>${esc(x.n)}<small>${esc([x.a,x.t?fmt(x.t)+' min':'',x.g?fmt(x.g)+' g':'',x.h].filter(Boolean).join(' · '))}</small></span><b class="num">${fmt(x.k)}</b></button>`).join('')}</div>`}).join('');
   drawChips();
-  $('txt').placeholder=pin?MEALS[pin]+': was gab es?':'Was hast du gegessen?'
+  $('txt').placeholder=pin==='b'?'z. B. 45 min Joggen':pin?MEALS[pin]+': was gab es?':'Essen oder Sport'
 }
 /* Schnellauswahl: Verlauf und eingebaute Liste */
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').trim();
@@ -330,19 +336,21 @@ function history(){
   const M=pin||nowMeal();return Object.values(m).sort((a,b)=>(b.ml[M]||0)*5+b.c-(a.ml[M]||0)*5-a.c||b.at-a.at).map(o=>o.x)
 }
 function drawChips(){
-  const raw=$('txt').value.trim(),q=raw.match(/^(\d+(?:[.,]\d+)?)\s*(g|gramm|ml|x)?\s+(.+)$/i),w=norm(q?q[3]:raw),h=history();
+  const raw=$('txt').value.trim(),q=raw.match(/^(\d+(?:[.,]\d+)?)\s*(g|gramm|ml|x)?\s+(.+)$/i),tm=raw.match(/^(\d+(?:[.,]\d+)?)\s*(min|minuten|h|std|stunden?)\s+(.+)$/i),w=norm(tm?tm[3]:q?q[3]:raw),all=history(),h=all.filter(x=>x.m!=='b'),hb=all.filter(x=>x.m==='b');
   let l;
-  if(!w)l=[...h,...['Kaffee mit Milch','Banane','Brötchen','Skyr','Apfel','Ei'].map(n=>FOODS.find(f=>f.n===n))];
-  else{const hit=x=>{const n=norm(x.n);return n.startsWith(w)?2:(' '+n).includes(' '+w)?1:0};l=[...h,...FOODS].filter(hit).sort((a,b)=>hit(b)-hit(a))}
+  if(!w&&pin==='b')l=[...hb,...acts()];
+  else if(!w)l=[...h,...['Kaffee mit Milch','Banane','Brötchen','Skyr','Apfel','Ei'].map(n=>FOODS.find(f=>f.n===n))];
+  else{const hit=x=>{const n=norm(x.n);return n.startsWith(w)?2:(' '+n).includes(' '+w)?1:0};l=(tm||pin==='b'?[...hb,...acts()]:[...h,...FOODS,...hb,...acts()]).filter(hit).sort((a,b)=>hit(b)-hit(a))}
   const seen={};l=l.filter(x=>!seen[norm(x.n)]&&(seen[norm(x.n)]=1)).slice(0,10);
-  picks=l.map(x=>{let f=1;if(q){const v=num(q[1]);f=/^(g|gramm|ml)$/i.test(q[2]||'')?(x.g?v/x.g:1):v}return{...x,q:f}}).filter(x=>x.q>0&&x.q<=50);
-  $('chips').innerHTML=picks.map((x,i)=>`<button type="button" data-i="${i}">${x.q!==1&&!/^(g|gramm|ml)$/i.test(q[2]||'')?fmt(x.q,1)+'× ':''}${esc(x.n)}<small>${fmt(x.k*x.q)} kcal</small></button>`).join('');
+  picks=l.map(x=>{let f=1;if(tm)f=x.t?num(tm[1])*(/^m/i.test(tm[2])?1:60)/x.t:0;else if(q){const v=num(q[1]);f=/^(g|gramm|ml)$/i.test(q[2]||'')?(x.g?v/x.g:1):v}return{...x,q:f}}).filter(x=>x.q>0&&x.q<=50);
+  $('chips').innerHTML=picks.map((x,i)=>`<button type="button" data-i="${i}">${x.q!==1&&!tm&&!/^(g|gramm|ml)$/i.test(q[2]||'')?fmt(x.q,1)+'× ':''}${x.t?fmt(x.t*x.q)+' min ':''}${esc(x.n)}<small>${fmt(x.k*x.q)} kcal</small></button>`).join('');
   $('send').hidden=!raw||!!rec;$('mic').hidden=!!raw&&!rec
 }
-const clean=(x,f=1)=>{const o={n:String(x.n).slice(0,120),k:Math.round(Math.min(9999,Math.max(0,x.k*f)))};for(const k of['p','c','f'])o[k]=Math.round(Math.min(999,Math.max(0,(+x[k]||0)*f))*10)/10;const g=Math.round((+x.g||0)*f);if(g>0)o.g=g;if(x.a&&f===1)o.a=String(x.a).slice(0,60);if(x.h)o.h=String(x.h).slice(0,140);return o};
+const clean=(x,f=1)=>{const o={n:String(x.n).slice(0,120),k:Math.round(Math.min(9999,Math.max(0,x.k*f)))};for(const k of['p','c','f'])o[k]=Math.round(Math.min(999,Math.max(0,(+x[k]||0)*f))*10)/10;const g=Math.round((+x.g||0)*f);if(g>0)o.g=g;const t=Math.round((+x.t||0)*f);if(t>0)o.t=Math.min(1440,t);if(x.a&&f===1&&!t)o.a=String(x.a).slice(0,60);if(x.h)o.h=String(x.h).slice(0,140);return o};
 function add(list,m,d=day()){
   const ids=list.map((x,i)=>{const id=nid()+i;put(d,id,{...clean(x,x.q||1),m:x.m||m,at:Date.now()+i});return id});
-  say((list.length>1?list.length+' Sachen':list[0].n)+', '+fmt(list.reduce((a,x)=>a+x.k*(x.q||1),0))+' kcal eingetragen'+(d!==day()?' ('+dname(d)+')':''),'Rückgängig',()=>ids.forEach(i=>put(d,i,null)))
+  const nb=list.filter(x=>(x.m||m)==='b').length,kc=fmt(list.reduce((a,x)=>a+x.k*(x.q||1),0));
+  say((list.length>1?list.length+' Sachen':list[0].n)+(nb&&nb<list.length?' eingetragen':', '+kc+(nb?' kcal verbraucht':' kcal eingetragen'))+(d!==day()?' ('+dname(d)+')':''),'Rückgängig',()=>ids.forEach(i=>put(d,i,null)))
 }
 let tt;function say(t,b,fn){const e=$('toast');e.firstChild.textContent=t;const k=e.lastChild;k.hidden=!b;k.textContent=b||'';k.onclick=()=>{e.hidden=true;fn?.()};e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,b?7000:5000)}
 
@@ -357,7 +365,8 @@ Antworte nur mit JSON in dieser Form:
 meal: "f" Frühstück, "m" Mittagessen, "a" Abendessen, "s" Snack, nur wenn die Person die Mahlzeit nennt, sonst null.
 day: 0, außer die Person nennt einen anderen Tag: gestern -1, vorgestern -2. Ohne Tagesangabe null.
 hint: höchstens 8 Wörter, nur wenn eine Annahme viel ausmacht (z. B. "mit Kräutersoße gerechnet"), sonst leer.
-problem: kurzer deutscher Satz, wenn kein Essen erkennbar ist, dann items leer.`;
+Sport und Bewegung sind auch erlaubt ("45 Minuten joggen", Foto einer Sportuhr). Dann als Eintrag {"type":"sport","name":"Joggen","minutes":45,"kcal":420,"hint":""}. kcal ist hier der Verbrauch zusätzlich zum Ruheumsatz, passend zum Körpergewicht, vorsichtig geschätzt. Nennt die Person oder die Uhr kcal, übernimm sie. Ohne Dauer nimm 30 Minuten.
+problem: kurzer deutscher Satz, wenn weder Essen noch Sport erkennbar ist, dann items leer.`;
 const ERR={rate_limited:'Dein Claude-Limit ist gerade erreicht.',not_granted:'Claude ist für diese Seite nicht erlaubt.',image_rejected:'Dieses Bildformat geht nicht, nimm JPG oder PNG.',images_unavailable:'Fotos gehen in dieser Ansicht nicht.',session_expired:'Bitte melde dich neu bei Claude an.',refused:'Das konnte Claude nicht auswerten.'};
 async function toJpeg(f){
   if(/^image\/(jpeg|png|webp|gif)$/.test(f.type)&&f.size<15e6)return f;
@@ -369,12 +378,12 @@ async function run(j){
     await sampleP;if(!sample)throw{code:'off'};
     const o={signal:j.ctl.signal};
     if(j.file){const lim=await sample.limits().catch(()=>null);if(!lim?.images)throw{code:'images_unavailable'};o.images=await toJpeg(j.file)}
-    const r=await sample.json(RULES+'\n\n'+(j.file?'Das Foto zeigt das Essen.'+(j.text?' Dazu schreibt die Person: ':''):'Die Person sagt: ')+(j.text?JSON.stringify(j.text):''),o);
+    const kg=lastW()||S.prof?.kg,r=await sample.json(RULES+'\n\n'+(kg?'Körpergewicht: '+kg+' kg. ':'')+(j.m==='b'?'Es geht um Sport. ':'')+(j.file?'Das Foto zeigt Essen, Trinken oder eine Sportanzeige.'+(j.text?' Dazu schreibt die Person: ':''):'Die Person sagt: ')+(j.text?JSON.stringify(j.text):''),o);
     if(!jobs.includes(j))return;
-    const ok=(Array.isArray(r?.items)?r.items:[]).filter(x=>x&&x.name&&isFinite(x.kcal)&&x.kcal!==null).slice(0,20).map(x=>({n:x.name,a:x.amount,g:x.grams,k:+x.kcal,p:x.protein,c:x.carbs,f:x.fat,h:x.hint,m:MEALS[x.meal]?x.meal:null}));
-    if(!ok.length){j.err=String(r?.problem||'Darin habe ich kein Essen erkannt.').slice(0,160);return render()}
+    const ok=(Array.isArray(r?.items)?r.items:[]).filter(x=>x&&x.name&&isFinite(x.kcal)&&x.kcal!==null).slice(0,20).map(x=>x.type==='sport'?{n:x.name,t:+x.minutes||0,k:+x.kcal,h:x.hint,m:'b'}:({n:x.name,a:x.amount,g:x.grams,k:+x.kcal,p:x.protein,c:x.carbs,f:x.fat,h:x.hint,m:MEALS[x.meal]?x.meal:null}));
+    if(!ok.length){j.err=String(r?.problem||'Darin habe ich weder Essen noch Sport erkannt.').slice(0,160);return render()}
     const n=Number.isInteger(r.day)&&r.day<0&&r.day>=-14?r.day:null;
-    drop(j);add(ok,j.m,n!==null?plus(today(),n):j.d)
+    drop(j);add(ok,j.m==='b'?nowMeal():j.m,n!==null?plus(today(),n):j.d)
   }catch(e){if(e?.code==='cancelled')return drop(j);j.err=ERR[e?.code]||(e?.code==='off'?'Claude ist hier nicht erreichbar.':'Das hat nicht geklappt.');render()}
 }
 function drop(j){j.ctl?.abort();if(j.url)URL.revokeObjectURL(j.url);jobs=jobs.filter(x=>x!==j);render()}
@@ -382,7 +391,7 @@ function submit(text,file){
   text=(text||'').trim().slice(0,1500);if(!text&&!file)return;
   const m=pin||nowMeal(),d=day();pin=null;$('txt').value='';
   const q=!file&&text.match(/^([^\d]+?)[\s,:]+(\d+(?:[.,]\d+)?)\s*(?:kcal|kalorien)$/i);
-  if(q){add([{n:q[1].trim(),k:num(q[2])}],m,d);return render()}
+  if(q){const n=q[1].trim(),sp=ACT.some(a=>norm(a[0])===norm(n));add([{n,k:num(q[2])}],sp?'b':m,d);return render()}
   const j={id:nid(),text,file,m,d,url:file?URL.createObjectURL(file):''};jobs.push(j);run(j)
 }
 
@@ -411,15 +420,15 @@ const seg=(id,name,list,v)=>$(id).innerHTML=list.map(([k,t])=>`<label><input typ
 const val=n=>document.querySelector(`input[name=${n}]:checked`)?.value;
 seg('mealseg','meal',Object.entries(MEALS),'f');
 let ed=null,b0=null;
-function openEd(x,d){ed={x,d};b0={g:x.g||0,k:x.k||0,p:x.p||0,c:x.c||0,f:x.f||0};$('e-name').value=x.n||'';show(1);$('e-kcal').value=x.k??'';$(('meal-'+x.m)).checked=true;$('e-del').hidden=!x.id;$('dlg').showModal()}
+function openEd(x,d){ed={x,d};const sp=x.m==='b';$('e-gl').textContent=sp?'Dauer in Minuten':'Menge in g oder ml';$('e-mac').hidden=$('e-meal').hidden=sp;b0={g:(sp?x.t:x.g)||0,k:x.k||0,p:x.p||0,c:x.c||0,f:x.f||0};$('e-name').value=x.n||'';show(1);$('e-kcal').value=x.k??'';if(!sp)$('meal-'+x.m).checked=true;$('e-del').hidden=!x.id;$('dlg').showModal()}
 const show=f=>{$('e-g').value=b0.g?fmt(b0.g*f):'';$('e-kcal').value=Math.round(b0.k*f);for(const k of'pcf')$('e-'+k).value=fmt(b0[k]*f,1)};
 $('scale').innerHTML=[[.5,'½'],[.75,'¾'],[1.5,'1½'],[2,'2×']].map(([f,t])=>`<button type="button" class="sec" style="flex:1" data-f="${f}" aria-label="Menge mal ${fmt(f,2)}">${t}</button>`).join('');
 $('scale').onclick=e=>{const f=e.target.dataset.f;if(f)show(+f)};
 $('e-g').oninput=()=>{const g=num($('e-g').value);if(b0.g&&g>0){const s=$('e-g').value;show(g/b0.g);$('e-g').value=s}};
 $('e-x').onclick=()=>$('dlg').close();
 $('e-del').onclick=()=>{const{x,d}=ed,{id,...v}=x;$('dlg').close();put(d,id,null);say(x.n+' gelöscht','Rückgängig',()=>put(d,id,v))};
-$('ef').onsubmit=e=>{e.preventDefault();const k=num($('e-kcal').value);if(!(k>=0))return $('e-kcal').focus();const{x,d}=ed,g=num($('e-g').value)||0,same=(x.g||0)===g&&x.k===Math.round(k);
-  put(d,x.id||nid(),{...clean({n:$('e-name').value.trim(),k,g,p:num($('e-p').value),c:num($('e-c').value),f:num($('e-f').value),a:same?x.a:'',h:same?x.h:''}),m:val('meal'),at:x.at||Date.now()});$('dlg').close()};
+$('ef').onsubmit=e=>{e.preventDefault();const k=num($('e-kcal').value);if(!(k>=0))return $('e-kcal').focus();const{x,d}=ed,sp=x.m==='b',g=num($('e-g').value)||0,same=(x.g||0)===g&&x.k===Math.round(k);
+  put(d,x.id||nid(),{...clean({n:$('e-name').value.trim(),k,[sp?'t':'g']:g,p:num($('e-p').value),c:num($('e-c').value),f:num($('e-f').value),a:same?x.a:'',h:same?x.h:''}),m:sp?'b':val('meal'),at:x.at||Date.now()});$('dlg').close()};
 
 /* ---------- Verlauf ---------- */
 function drawHist(){
@@ -431,9 +440,9 @@ function drawHist(){
     const X=k=>44+(toD(k)-t0)/(t1-t0)*(W-60),Y=n=>14+(hi-n)/(hi-lo)*(H-48),pts=ks.map(k=>[X(k),Y(S.w[k])]);
     svg.innerHTML=[lo+1,(lo+hi)/2,hi-1].map(n=>`<line x1="44" x2="${W-8}" y1="${Y(n)}" y2="${Y(n)}" stroke="var(--line)"/><text x="0" y="${Y(n)+4}">${fmt(n,1)}</text>`).join('')+(gw?`<line x1="44" x2="${W-8}" y1="${Y(gw)}" y2="${Y(gw)}" stroke="var(--s)" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-8}" y="${Y(gw)-6}" text-anchor="end">Ziel ${fmt(gw,1)} kg</text>`:'')+`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--go)" stroke-width="3" stroke-linejoin="round"/>`+pts.slice(-40).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--go)"/>`).join('')+`<text x="44" y="${H-6}">${toD(ks[0]).toLocaleDateString('de-DE',{day:'numeric',month:'short'})}</text><text x="${W-8}" y="${H-6}" text-anchor="end">${toD(ks.at(-1)).toLocaleDateString('de-DE',{day:'numeric',month:'short'})}</text>`}
   $('wlist').innerHTML=ks.slice(-4).reverse().map(k=>`<div class="wl"><span>${dname(k)}</span><b class="num">${fmt(S.w[k],1)} kg</b><button data-w="${k}" aria-label="Gewicht vom ${dname(k)} löschen">Löschen</button></div>`).join('');
-  const ds=Array.from({length:14},(_,i)=>plus(today(),i-13)),kv=ds.map(d=>sum(items(d),'k')),log=kv.filter(Boolean),T=g?.t||0,mx=Math.max(T*1.15,...kv,1),s2=$('kc'),W2=s2.clientWidth||340,bw=(W2-8)/14,Y=n=>H-28-n/mx*(H-52);
-  $('ktxt').textContent=log.length?`Im Schnitt ${fmt(sum(log.map(k=>({k})),'k')/log.length)} kcal an ${log.length} ${log.length>1?'eingetragenen Tagen':'eingetragenen Tag'}${T?`, dein Ziel sind ${fmt(T)} (gestrichelt)`:''}`:'Noch keine Einträge in den letzten zwei Wochen.';
-  s2.innerHTML=ds.map((d,i)=>`<rect x="${4+i*bw+bw*.14}" width="${bw*.72}" y="${Y(kv[i])}" height="${H-28-Y(kv[i])}" rx="3" fill="${T&&kv[i]>T?'var(--m)':'var(--f)'}"><title>${dname(d)}: ${fmt(kv[i])} kcal</title></rect><text x="${4+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${toD(d).toLocaleDateString('de-DE',{weekday:'short'}).slice(0,W2>500?2:1)}</text>`).join('')+(T?`<line x1="0" x2="${W2}" y1="${Y(T)}" y2="${Y(T)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`:'')
+  const ds=Array.from({length:14},(_,i)=>plus(today(),i-13)),part=(d,b)=>sum(items(d).filter(x=>(x.m==='b')===b),'k'),kv=ds.map(d=>part(d,false)),bv=ds.map(d=>part(d,true)*credit(S.prof)),log=kv.filter(Boolean),T=g?.t||0,mx=Math.max(T*1.15,...kv,1),s2=$('kc'),W2=s2.clientWidth||340,bw=(W2-8)/14,Y=n=>H-28-n/mx*(H-52);
+  $('ktxt').textContent=log.length?`Im Schnitt ${fmt(sum(log.map(k=>({k})),'k')/log.length)} kcal an ${log.length} ${log.length>1?'eingetragenen Tagen':'eingetragenen Tag'}${T?`, dein Ziel sind ${fmt(T)} (gestrichelt)`:''}.${bv.some(Boolean)?' Rot heißt über dem Ziel, Sport ist dabei eingerechnet.':''}`:'Noch keine Einträge in den letzten zwei Wochen.';
+  s2.innerHTML=ds.map((d,i)=>`<rect x="${4+i*bw+bw*.14}" width="${bw*.72}" y="${Y(kv[i])}" height="${H-28-Y(kv[i])}" rx="3" fill="${T&&kv[i]>T+bv[i]?'var(--m)':'var(--f)'}"><title>${dname(d)}: ${fmt(kv[i])} kcal</title></rect><text x="${4+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${toD(d).toLocaleDateString('de-DE',{weekday:'short'}).slice(0,W2>500?2:1)}</text>`).join('')+(T?`<line x1="0" x2="${W2}" y1="${Y(T)}" y2="${Y(T)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`:'')
 }
 const roH=new ResizeObserver(()=>{if(tab==='ver')render()});roH.observe($('ver'));
 $('wf').onsubmit=async e=>{e.preventDefault();const k=num($('wkg').value);if(!(k>=30&&k<=350))return say('Bitte ein Gewicht zwischen 30 und 350 kg eintragen.');$('wkg').value='';if(await putDoc('weights',{w:{[today()]:Math.round(k*10)/10}})){fill();say('Gewicht gespeichert, dein Tagesziel ist angepasst.')}};
@@ -445,13 +454,16 @@ seg('goalseg','goal',[['lose','Abnehmen'],['hold','Gewicht halten'],['gain','Zun
 seg('rateseg','rate',[[.25,'0,25 kg, sanft'],[.5,'0,5 kg, normal'],[.75,'0,75 kg, zügig']],.5);
 seg('sexseg','sex',[['m','Mann'],['w','Frau'],['x','Mittelwert']],'x');
 seg('palseg','pal',PAL,1.5);
+seg('burnseg','burn',[[1,'Voll anrechnen'],[.5,'Halb anrechnen'],[0,'Nur anzeigen']],1);
+$('palseg').onchange=()=>{$(+val('pal')>1.5?'burn-0':'burn-1').checked=true};
 function fill(){
   if(dirty)return;const p=S.prof||{};
   for(const k of['gw','cm','age','own'])$('p-'+k).value=p[k]?fmt(p[k],1).replace('.',''):'';
   const kg=lastW()||p.kg;$('p-kg').value=kg?fmt(kg,1):'';
   if(S.prof)for(const k of['goal','rate','sex','pal']){const e=$(k+'-'+String(p[k]).replace('.',''));if(e)e.checked=true}
+  $('burn-'+String(credit(S.prof)).replace('.','')).checked=true
 }
-const read=()=>{const p={goal:val('goal'),rate:+val('rate'),sex:val('sex'),pal:+val('pal')};for(const k of['kg','gw','cm','age','own'])p[k]=num($('p-'+k).value)||0;if(p.cm>0&&p.cm<3)p.cm*=100;if(p.goal==='hold')p.gw=0;return p};
+const read=()=>{const p={goal:val('goal'),rate:+val('rate'),sex:val('sex'),pal:+val('pal'),burn:+val('burn')};for(const k of['kg','gw','cm','age','own'])p[k]=num($('p-'+k).value)||0;if(p.cm>0&&p.cm<3)p.cm*=100;if(p.goal==='hold')p.gw=0;return p};
 function drawRes(){
   const p=read(),r=calc(p);$('gwl').hidden=$('ratef').hidden=p.goal==='hold';
   if(!r){$('res').innerHTML='<p style="margin:0">Trag Gewicht, Größe und Alter ein (ab 14 Jahren), dann steht hier sofort dein Tagesziel.</p>';return}
@@ -477,7 +489,7 @@ $('cta').onclick=()=>go('ziel');
 $('prev').onclick=()=>{sel=plus(day(),-1);render()};$('next').onclick=()=>{sel=plus(day(),1);if(sel>=today())sel=null;render()};
 $('meals').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.add){pin=pin===b.dataset.add?null:b.dataset.add;drawDay();$('txt').focus()}else{const x=items(day()).find(i=>i.id===b.dataset.e);if(x)openEd(x,day())}};
 $('jobs').onclick=e=>{const b=e.target.dataset,j=jobs.find(x=>x.id===(b.re||b.man||b.x));if(!j)return;if(b.re)run(j);else if(b.man){const{text,m,d}=j;drop(j);openEd({n:text,m},d)}else drop(j)};
-$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=picks[b.dataset.i],m=pin||nowMeal();$('txt').value='';pin=null;add([{...x,m:null}],m)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=picks[b.dataset.i],m=pin||nowMeal();$('txt').value='';pin=null;add([{...x,m:x.m==='b'?'b':null}],m==='b'?nowMeal():m)};
 $('txt').oninput=drawChips;
 $('form').onsubmit=e=>{e.preventDefault();submit($('txt').value)};
 $('cam').onclick=()=>$('file').click();
