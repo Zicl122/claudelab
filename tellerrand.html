@@ -318,7 +318,7 @@ function drawDay(){
   const left=g?T-eat:0,big=g?Math.abs(left):eat,un=!g?'kcal gegessen':left>=0?'kcal übrig':'kcal drüber';
   $('plate').setAttribute('aria-label',fmt(big)+' '+un+(g?', '+fmt(eat)+' von '+fmt(T)+' gegessen':''));
   $('plate').innerHTML=`<ellipse cx="238" cy="172" rx="148" ry="146" fill="#0e1d3d" opacity=".16"/><circle cx="230" cy="160" r="146" fill="var(--plate)"/><circle cx="230" cy="160" r="116" fill="none" stroke="var(--rim)" stroke-width="34"/>${arcs}<circle cx="230" cy="160" r="98" fill="var(--plate)"/><circle cx="230" cy="160" r="94" fill="none" stroke="var(--rim)" stroke-width="2"/>
-  <g fill="var(--plate)"><path d="M28 60v52q0 16 11 20v128q0 9 7 9t7-9V132q11-4 11-20V60h-7v46h-7V60h-8v46h-7V60z"/><path d="M408 60q24 24 22 92v14h-8v94q0 9-7 9t-7-9z"/></g>
+  <g fill="var(--plate)"><path d="M28 60v52q0 16 11 20v128q0 9 7 9t7-9V132q11-4 11-20V60h-7v46h-7V60h-8v46h-7V60z"/><path transform="matrix(-1 0 0 1 838 0)" d="M408 60q24 24 22 92v14h-8v94q0 9-7 9t-7-9z"/></g>
   <text class="n" x="230" y="170" text-anchor="middle">${fmt(big)}</text><text class="u" x="230" y="197" text-anchor="middle">${un}</text>${g?`<text class="u" x="230" y="112" text-anchor="middle" style="font-size:14px">${fmt(eat)} von ${fmt(T)}</text>`:''}`;
   $('cta').hidden=!!g||!S.ready;
   $('mac').innerHTML=[['p','Eiweiß'],['c','Kohlenhydr.'],['f','Fett']].map(([k,n])=>{const v=sum(l,k);return`<div>${n}<br><b>${fmt(v)}</b>${g?' / '+fmt(g[k]):''} g${g?`<div class="bar"><i style="width:${Math.min(100,v/g[k]*100)}%"></i></div>`:''}</div>`}).join('');
