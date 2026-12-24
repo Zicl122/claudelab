@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>BPM-Zähler</title>
+<meta name="claude:search" content="Ein BPM-Zähler mit drei Bereichen. Er hört über das Mikrofon Musik und zeigt das Tempo in Schlägen pro Minute, misst das Tempo durch Antippen einer großen Trommel, auch parallel zum Zuhören, und spielt als Metronom verschiedene Taktarten mit Betonungen, Triolen und Schlagzeugklang. Auch bekannt als BPM counter, Tempo-Erkennung, beat detector, tap tempo, metronome.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d23a22,#2b0d08);--ink:light-dark(#fff,#ffe9e0);--shell:light-dark(#8f1f10,#8f1f10);
+--head:light-dark(#f7f1e4,#e9dfcc);--print:#23110d;--soft:#6b5348;--beat:#ffd23c;--btn:light-dark(#23110d,#ffd23c);--btnink:light-dark(#fff,#23110d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 Barlow,system-ui,sans-serif;overflow-x:clip}
+#app{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 16px 20px}
+claude-header{display:flex;align-items:center;width:100%;min-height:44px;--claude-color:var(--ink)}
+h1{font:700 26px/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0;flex:1}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--beat);outline-offset:4px}
+#drum{position:relative;width:min(84vw,46vh,440px);min-width:240px;aspect-ratio:1;border-radius:50%;background:none;padding:0;container-type:inline-size;user-select:none;-webkit-user-select:none}
+#drum svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#glow{opacity:0}
+#face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--print)}
+#num{font:700 43cqw/.85 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+#unit{font-weight:600;font-size:max(15px,5cqw);color:var(--soft);margin-top:3cqw}
+#mine{font-weight:600;font-size:max(15px,5cqw);margin-top:1.5cqw}
+#status{margin:0;min-height:3em;max-width:34em;text-align:center;text-wrap:balance}
+#wave{width:min(100%,480px);height:44px;display:block;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.row button{min-height:52px;padding:0 20px;border-radius:26px;font-weight:600;background:light-dark(#b02c17,#4d1b11)}
+.row #go{background:var(--btn);color:var(--btnink);padding:0 30px}
+.row button:disabled{opacity:.45;cursor:default}
+.row #minus,.row #plus{width:60px;padding:0;font-size:28px;line-height:1}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:28px;background:light-dark(#b02c17,#4d1b11)}
+.seg button{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:24px;background:none;font-weight:600}
+.seg button[aria-pressed=true]{background:#f7f1e4;color:#23110d}
+#modes{width:min(100%,440px)}
+#metro{width:min(100%,520px);display:grid;gap:8px}
+h2{font:600 16px/1.3 Barlow,system-ui,sans-serif;margin:10px 0 0}
+#tempo{width:100%;height:44px;margin:0;accent-color:var(--beat);cursor:pointer}
+#dots{justify-self:center;display:flex;flex-wrap:wrap;justify-content:center}
+#meters button{flex:1 1 0;padding:0 2px}
+#dots button{width:46px;height:52px;padding:0;background:none;display:grid;place-items:center;border-radius:14px}
+#dots i{width:20px;height:20px;border-radius:50%;background:var(--ink);box-sizing:border-box}
+#dots .l2 i{width:34px;height:34px}
+#dots .l0 i{background:none;border:2px solid var(--ink)}
+#dots .on i{background:var(--beat);border-color:var(--beat)}
+</style>
+</head>
+<body>
+<div id="app">
+<claude-header><h1>BPM-Zähler</h1></claude-header>
+<main>
+<div class="seg" id="modes" role="group" aria-label="Bereich"><button data-v="hear">Hören</button><button data-v="tap">Tippen</button><button data-v="metro">Metronom</button></div>
+<button id="drum" aria-label="Trommel, im Takt antippen">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<defs><linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".5" stop-color="#a9a7a3"/><stop offset="1" stop-color="#dedcd8"/></linearGradient></defs>
+<circle cx="104" cy="106" r="95" fill="#000" opacity=".22"/>
+<circle cx="100" cy="100" r="95" fill="var(--shell)"/>
+<g id="lugs"></g>
+<circle cx="100" cy="100" r="86" fill="none" stroke="url(#chrome)" stroke-width="7"/>
+<circle cx="100" cy="100" r="82.5" fill="var(--head)"/>
+<circle cx="100" cy="100" r="76" fill="none" stroke="#23110d" stroke-opacity=".13"/>
+<circle id="glow" cx="100" cy="100" r="78" fill="none" stroke="var(--beat)" stroke-width="9"/>
+</svg>
+<span id="face"><span id="num">···</span><span id="unit">Schläge pro Minute</span><span id="mine" hidden></span></span>
+</button>
+<canvas id="wave" aria-hidden="true"></canvas>
+<div class="row" id="row">
+<button id="half" aria-label="Tempo halbieren">½ Tempo</button>
+<button id="go">Zuhören</button>
+<button id="dbl" aria-label="Tempo verdoppeln">2× Tempo</button>
+</div>
+<div class="row" id="steps" hidden>
+<button id="minus" aria-label="Ein Schlag langsamer">−</button>
+<button id="plus" aria-label="Ein Schlag schneller">+</button>
+</div>
+<p id="status" role="status"></p>
+<div class="row"><button id="take">Tempo ins Metronom übernehmen</button></div>
+<section id="metro" aria-label="Metronom" hidden>
+<input type="range" id="tempo" min="30" max="300" step="1" aria-label="Tempo">
+<div id="dots" role="group" aria-label="Schläge im Takt"></div>
+<h2>Taktart</h2><div class="seg" id="meters" role="group" aria-label="Taktart"></div>
+<h2>Unterteilung je Schlag</h2><div class="seg" id="divs" role="group" aria-label="Unterteilung"><button data-v="1">Keine</button><button data-v="2">Zweier</button><button data-v="3">Triolen</button><button data-v="4">Vierer</button></div>
+<h2>Klang</h2><div class="seg" id="sounds" role="group" aria-label="Klang"><button data-v="click">Klick</button><button data-v="wood">Holz</button><button data-v="kit">Schlagzeug</button></div>
+</section>
+</main>
+</div>
+
+<script id="engine">
+// Tempo-Erkennung. Reine Rechenlogik ohne Browser-APIs:
+// Audio -> Anschlagskurve (spektraler Fluss) -> Autokorrelation -> BPM, Phase, Sicherheit.
+class TempoEngine {
+  constructor(rate) {
+    this.rate = rate;
+    this.size = rate > 60000 ? 2048 : 1024;
+    this.hop = this.size / 2;
+    this.fps = rate / this.hop;
+    this.buf = new Float32Array(this.size);
+    this.fill = 0;
+    this.win = Float32Array.from({length: this.size}, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / this.size));
+    this.re = new Float32Array(this.size);
+    this.im = new Float32Array(this.size);
+    // Frequenzbänder, damit Bass genauso zählt wie Becken
+    const bands = [30, 100, 200, 400, 800, 1600, 3200, 6400, 12000];
+    this.edges = bands.map(f => Math.max(1, Math.min(this.hop, Math.round(f * this.size / rate))));
+    this.prev = null;
+    this.env = [];      // Anschlagskurve, höchstens 12 s
+    this.loud = [];     // Lautstärke je Frame
+    this.recent = [];   // letzte Einzelschätzungen
+    this.bpm = null;
+    this.miss = 0;
+  }
+
+  fft() {
+    const {re, im, size: n} = this;
+    for (let i = 1, j = 0; i < n; i++) {
+      let b = n >> 1;
+      for (; j & b; b >>= 1) j ^= b;
+      j ^= b;
+      if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; }
+    }
+    for (let len = 2; len <= n; len <<= 1) {
+      const h = len >> 1, a = -2 * Math.PI / len;
+      for (let k = 0; k < h; k++) {
+        const c = Math.cos(a * k), s = Math.sin(a * k);
+        for (let i = k; i < n; i += len) {
+          const q = i + h, x = re[q] * c - im[q] * s, y = re[q] * s + im[q] * c;
+          re[q] = re[i] - x; im[q] = im[i] - y; re[i] += x; im[i] += y;
+        }
+      }
+    }
+  }
+
+  push(samples) {
+    for (const s of samples) {
+      this.buf[this.fill++] = s;
+      if (this.fill === this.size) {
+        this.frame();
+        this.buf.copyWithin(0, this.hop);
+        this.fill = this.hop;
+      }
+    }
+  }
+
+  frame() {
+    let sum = 0;
+    for (let i = 0; i < this.size; i++) {
+      sum += this.buf[i] ** 2;
+      this.re[i] = this.buf[i] * this.win[i];
+      this.im[i] = 0;
+    }
+    this.fft();
+    const mag = new Float32Array(this.hop);
+    for (let i = 1; i < this.hop; i++) mag[i] = Math.log1p(100 * Math.hypot(this.re[i], this.im[i]));
+    let flux = 0;
+    if (this.prev) for (let b = 0; b + 1 < this.edges.length; b++) {
+      const lo = this.edges[b], hi = Math.max(lo + 1, this.edges[b + 1]);
+      let f = 0;
+      for (let i = lo; i < hi && i < this.hop; i++) f += Math.max(0, mag[i] - this.prev[i]);
+      flux += f / (hi - lo);
+    }
+    this.prev = mag;
+    this.env.push(flux);
+    this.loud.push(Math.sqrt(sum / this.size));
+    const max = Math.round(12 * this.fps);
+    if (this.env.length > max) { this.env.shift(); this.loud.shift(); }
+  }
+
+  // Lautstärke der letzten Sekunde
+  level() {
+    const l = this.loud.slice(-Math.round(this.fps));
+    return l.length ? Math.max(...l) : 0;
+  }
+
+  // Eine Schätzung über das ganze Fenster: {bpm, conf, ago} oder null
+  estimate() {
+    const n = this.env.length, w = Math.round(this.fps * .25);
+    if (n < this.fps * 4) return null;
+    const cum = [0];
+    for (const v of this.env) cum.push(cum[cum.length - 1] + v);
+    let x = this.env.map((v, i) => {
+      const a = Math.max(0, i - w), b = Math.min(n, i + w + 1);
+      return Math.max(0, v - (cum[b] - cum[a]) / (b - a));
+    });
+    x = x.map((v, i) => .25 * (x[i - 1] || 0) + .5 * v + .25 * (x[i + 1] || 0));
+    const mean = x.reduce((a, b) => a + b, 0) / n;
+    const y = x.map(v => v - mean);
+    const e0 = y.reduce((a, b) => a + b * b, 0) / n;
+    if (e0 < 1e-9) return null;
+    const maxLag = Math.floor(n * .62), ac = new Float32Array(maxLag + 2);
+    for (let l = 1; l <= maxLag + 1; l++) {
+      let s = 0;
+      for (let i = l; i < n; i++) s += y[i] * y[i - l];
+      ac[l] = s / (n - l) / e0;
+    }
+    const at = l => { const i = Math.floor(l), f = l - i; return ac[i] * (1 - f) + ac[i + 1] * f; };
+    const comb = (bpm, K) => {
+      const lag = 60 * this.fps / bpm;
+      let s = 0, k = 0;
+      while (k < K && lag * (k + 1) <= maxLag) s += at(lag * ++k);
+      return k ? s / k : 0;
+    };
+    let best = 0, top = -1;
+    for (let b = 50; b <= 210; b += .5) {
+      const s = comb(b, 4) * Math.exp(-.5 * (Math.log2(b / 120) / .9) ** 2);
+      if (s > top) { top = s; best = b; }
+    }
+    let bpm = best, fine = -1;
+    for (let b = best * .985; b <= best * 1.015; b += .05) {
+      const s = comb(b, 12);
+      if (s > fine) { fine = s; bpm = b; }
+    }
+    // Phase: wie lange liegt der letzte Schlag zurück?
+    const lag = 60 * this.fps / bpm;
+    let ago = 0, hit = -1;
+    for (let p = 0; p < lag; p++) {
+      let s = 0;
+      for (let k = 0; k < 8; k++) s += x[Math.round(n - 1 - p - k * lag)] || 0;
+      if (s > hit) { hit = s; ago = p; }
+    }
+    return {bpm, conf: comb(best, 4), ago: ago / this.fps};
+  }
+
+  // Beruhigte Anzeige: springt erst, wenn mehrere Schätzungen übereinstimmen
+  update() {
+    const quiet = this.level() < .0015;
+    const e = quiet ? null : this.estimate();
+    if (!e || e.conf < .2) {
+      if (++this.miss > 8) { this.bpm = null; this.recent = []; }
+      return {bpm: this.bpm, quiet, sure: false};
+    }
+    this.miss = 0;
+    this.recent.push(e.bpm);
+    if (this.recent.length > 7) this.recent.shift();
+    const near = this.recent.slice(-3).filter(b => Math.abs(b / e.bpm - 1) < .03);
+    const sure = near.length === 3;
+    if (sure) {
+      const same = this.recent.filter(b => Math.abs(b / e.bpm - 1) < .03).sort((a, b) => a - b);
+      this.bpm = same[same.length >> 1];
+    }
+    return {bpm: this.bpm, quiet, sure, ago: e.ago};
+  }
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const say = t => { if ($('status').textContent !== t) $('status').textContent = t; };
+$('lugs').innerHTML = Array.from({length: 8}, (_, i) => `<rect x="95" y="3.5" width="10" height="14" rx="3" fill="url(#chrome)" transform="rotate(${i * 45 + 22.5} 100 100)"/>`).join('');
+
+// Taktarten mit Grundbetonung je Schlag: 2 betont, 1 normal, 0 stumm
+const METERS = {
+  '2/4': [2, 1], '3/4': [2, 1, 1], '4/4': [2, 1, 1, 1], '5/4': [2, 1, 1, 2, 1],
+  '6/8': [2, 1, 1, 2, 1, 1], '7/8': [2, 1, 2, 1, 2, 1, 1], '12/8': [2, 1, 1, 2, 1, 1, 2, 1, 1, 2, 1, 1]
+};
+const LEVELS = ['stumm', 'normal', 'betont'];
+const HINTS = {
+  hear: 'Starte das Zuhören. Du kannst dabei auf der Trommel mittippen und vergleichen.',
+  tap: 'Tippe im Takt auf die Trommel.',
+  metro: 'Tippe auf die Punkte, um Schläge zu betonen oder stumm zu schalten. Tippen auf die Trommel setzt das Tempo.'
+};
+const met = {bpm: 100, meter: '4/4', acc: METERS['4/4'].slice(), div: 1, sound: 'click'};
+try {
+  const m = JSON.parse(localStorage.getItem('bpm-metronom'));
+  if (m && METERS[m.meter] && m.bpm >= 30 && m.bpm <= 300 && m.acc?.length === METERS[m.meter].length && m.acc.every(a => LEVELS[a])
+    && [1, 2, 3, 4].includes(m.div) && ['click', 'wood', 'kit'].includes(m.sound)) Object.assign(met, m);
+} catch {}
+const save = () => { try { localStorage.setItem('bpm-metronom', JSON.stringify(met)); } catch {} };
+
+let mode = 'hear', heard = null, tapped = null, factor = 1, taps = [], tapFlash = -1e9, beatAt = 0;
+let ctx, stream, node, source, engine, lock, timer, starting = false;
+let out, noise, playing = false, nextAt = 0, beat = 0, sub = 0, queue = [], lit = -1, litAt = -1e9;
+
+const current = () => mode === 'metro' ? met.bpm : (mode === 'hear' ? heard : tapped) * factor || null;
+const session = type => { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch {} };
+
+function show() {
+  const v = current(), m = mode === 'metro';
+  $('num').textContent = v ? Math.round(v) : '···';
+  $('unit').textContent = m && met.meter.endsWith('/8') ? 'Achtel pro Minute' : 'Schläge pro Minute';
+  $('mine').hidden = mode !== 'hear' || !tapped;
+  $('mine').textContent = tapped ? `Getippt ${Math.round(tapped)}` : '';
+  $('half').disabled = !v || v / 2 < 30;
+  $('dbl').disabled = !v || v * 2 > 400;
+  $('take').disabled = !v;
+  $('tempo').value = met.bpm;
+  $('go').textContent = mode === 'tap' ? 'Neu anfangen' : engine || playing ? 'Stopp' : m ? 'Start' : 'Zuhören';
+}
+
+function dots() {
+  $('dots').style.maxWidth = met.acc.length > 7 ? '276px' : '';
+  $('dots').innerHTML = met.acc.map((a, i) => `<button id="dot${i}" class="l${a}" aria-label="Schlag ${i + 1}, ${LEVELS[a]}"><i></i></button>`).join('');
+}
+function press(group, value) {
+  for (const b of $(group).children) b.setAttribute('aria-pressed', b.dataset.v === String(value));
+}
+
+function halt() {
+  clearInterval(timer);
+  if (node) { node.onaudioprocess = null; node.disconnect(); }
+  source?.disconnect();
+  stream?.getTracks().forEach(t => { t.onended = null; t.stop(); });
+  ctx?.close().catch(() => {});
+  lock?.release().catch(() => {});
+  ctx = stream = node = source = engine = lock = out = null;
+  playing = false; queue = []; light(-1);
+  show();
+}
+function stayAwake() {
+  const mine = ctx;
+  navigator.wakeLock?.request('screen').then(l => ctx === mine && mine ? lock = l : l.release()).catch(() => {});
+}
+// Muss im Klick vor dem ersten await laufen, sonst bleibt der Ton auf dem iPhone stumm
+function openAudio() {
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  ctx.resume().catch(() => {});
+}
+
+/* Hören */
+async function listen() {
+  starting = true;
+  $('go').disabled = true;
+  let got;
+  try {
+    session('play-and-record');
+    openAudio();
+    say('Bitte das Mikrofon erlauben.');
+    if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error(), {name: 'NotAllowedError'});
+    got = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
+    if (mode !== 'hear') { got.getTracks().forEach(t => t.stop()); return; }
+    stream = got;
+    await ctx.resume();
+    heard = null; factor = 1;
+    engine = new TempoEngine(ctx.sampleRate);
+    source = ctx.createMediaStreamSource(stream);
+    node = ctx.createScriptProcessor(1024, 1, 1);
+    node.onaudioprocess = e => engine?.push(e.inputBuffer.getChannelData(0));
+    source.connect(node);
+    node.connect(ctx.destination); // bleibt stumm, hält aber die Verarbeitung am Laufen
+    stream.getTracks()[0].onended = () => { halt(); say('Das Mikrofon wurde getrennt.'); };
+    say('Ich höre zu. Nach etwa fünf Sekunden kommt die erste Zahl.');
+    timer = setInterval(hearTick, 500);
+    stayAwake();
+    show();
+  } catch (err) {
+    if (mode !== 'hear') return;
+    halt();
+    say(err.name === 'NotFoundError' ? 'Kein Mikrofon gefunden. Unter „Tippen“ geht es auch ohne.'
+      : err.name === 'NotAllowedError' ? 'Kein Zugriff aufs Mikrofon. Erlaube es und starte noch einmal. In der Claude-App geht das nicht, öffne die Seite dort im Browser.'
+      : 'Das Mikrofon ließ sich nicht starten. Unter „Tippen“ geht es auch ohne.');
+  } finally {
+    starting = false;
+    $('go').disabled = false;
+  }
+}
+function hearTick() {
+  if (ctx.state !== 'running') { ctx.resume().catch(() => {}); return; }
+  const r = engine.update();
+  if (engine.env.length < engine.fps * 5) return;
+  heard = r.bpm;
+  if (r.sure) beatAt = performance.now() - r.ago * 1000;
+  show();
+  say(r.quiet ? 'Es ist sehr leise. Geh näher an die Musik.'
+    : r.sure ? 'Takt erkannt. Fühlt er sich doppelt oder halb so schnell an, nimm ½ oder 2×.'
+    : heard ? 'Der Takt ist gerade unklar, ich halte die letzte Zahl.'
+    : 'Ich höre etwas, aber noch keinen klaren Takt.');
+}
+
+/* Tippen */
+function tap() {
+  const now = performance.now();
+  if (taps.length && now - taps[taps.length - 1] > 2500) taps = [];
+  taps.push(now);
+  if (taps.length > 16) taps.shift();
+  tapFlash = now;
+  if (mode === 'tap') factor = 1;
+  if (taps.length < 3) {
+    if (mode !== 'metro') tapped = null;
+    if (mode === 'tap') say('Weiter im Takt tippen.');
+  } else {
+    const v = 60000 * (taps.length - 1) / (now - taps[0]);
+    if (mode === 'metro') setTempo(v);
+    else tapped = v;
+    if (mode === 'tap') say(`Aus ${taps.length} Schlägen berechnet. Je länger du tippst, desto genauer.`);
+  }
+  show();
+}
+
+/* Metronom */
+function setTempo(v) {
+  met.bpm = Math.max(30, Math.min(300, Math.round(v)));
+  save(); show();
+}
+function tone(t, freq, len, vol, type = 'sine', to = freq) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  o.frequency.exponentialRampToValueAtTime(to, t + len);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(.0001, t + len);
+  o.connect(g).connect(out);
+  o.start(t); o.stop(t + len);
+}
+function hiss(t, freq, len, vol) {
+  const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  s.buffer = noise;
+  f.type = 'highpass'; f.frequency.value = freq;
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(.0001, t + len);
+  s.connect(f).connect(g).connect(out);
+  s.start(t); s.stop(t + len);
+}
+// level: 2 betont, 1 normal, 0 Zwischenschlag
+function strike(t, level) {
+  if (met.sound === 'kit') {
+    hiss(t, 7000, .05, level ? .25 : .16);
+    if (level === 2) tone(t, 150, .22, .9, 'sine', 45);
+    if (level === 1) { hiss(t, 1500, .14, .45); tone(t, 200, .09, .3, 'triangle', 140); }
+  } else if (met.sound === 'wood') {
+    tone(t, [900, 1100, 1500][level], .06, [.2, .5, .85][level], 'triangle', [700, 850, 1150][level]);
+  } else {
+    tone(t, [900, 1200, 1800][level], .035, [.15, .4, .7][level], 'square');
+  }
+}
+function play() {
+  session('playback');
+  openAudio();
+  out = ctx.createDynamicsCompressor();
+  out.connect(ctx.destination);
+  noise = ctx.createBuffer(1, ctx.sampleRate * .3, ctx.sampleRate);
+  const d = noise.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  playing = true; beat = 0; sub = 0; queue = [];
+  nextAt = ctx.currentTime + .1;
+  timer = setInterval(schedule, 25);
+  stayAwake();
+  show();
+}
+// Schläge werden auf der Audio-Uhr vorausgeplant, damit nichts wackelt.
+// Im Hintergrund drosselt der Browser Timer, deshalb dort mehr Vorlauf.
+function schedule() {
+  if (ctx.state !== 'running') { ctx.resume().catch(() => {}); return; }
+  const now = ctx.currentTime;
+  if (nextAt < now - .2) nextAt = now + .05;
+  while (nextAt < now + (document.hidden ? 1.6 : .12)) {
+    const level = met.acc[beat];
+    if (level) strike(nextAt, sub ? 0 : level);
+    if (!sub) queue.push({t: nextAt, i: beat, level});
+    nextAt += 60 / met.bpm / met.div;
+    if (++sub >= met.div) { sub = 0; beat = (beat + 1) % met.acc.length; }
+  }
+}
+function light(i) {
+  if (lit >= 0) $('dot' + lit)?.classList.remove('on');
+  lit = i;
+  if (i >= 0) $('dot' + i)?.classList.add('on');
+}
+
+/* Bedienung */
+function setMode(m) {
+  if (m !== mode && ctx) halt();
+  mode = m; factor = 1; taps = [];
+  document.body.dataset.mode = m;
+  press('modes', m);
+  $('metro').hidden = m !== 'metro';
+  $('row').hidden = $('take').hidden = m === 'metro';
+  $('steps').hidden = m !== 'metro';
+  $(m === 'metro' ? 'steps' : 'row').children[0].after($('go'));
+  $('wave').hidden = m !== 'hear';
+  say(HINTS[m]);
+  show();
+}
+$('modes').onclick = e => { const v = e.target.closest('button')?.dataset.v; if (v && v !== mode) setMode(v); };
+$('go').onclick = () => {
+  if (mode === 'tap') { taps = []; tapped = null; factor = 1; say(HINTS.tap); show(); }
+  else if (engine || playing) { const h = !!engine; halt(); if (h) say(heard ? 'Angehalten. Die letzte Zahl bleibt stehen.' : 'Angehalten.'); }
+  else if (mode === 'metro') play();
+  else if (!starting) listen();
+};
+$('take').onclick = () => { const v = current(); setMode('metro'); setTempo(v); };
+$('drum').onpointerdown = e => { if (e.button === 0) tap(); };
+$('drum').onkeydown = e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); tap(); } };
+$('half').onclick = () => { factor /= 2; show(); };
+$('dbl').onclick = () => { factor *= 2; show(); };
+$('minus').onclick = () => setTempo(met.bpm - 1);
+$('plus').onclick = () => setTempo(met.bpm + 1);
+$('tempo').oninput = e => setTempo(+e.target.value);
+$('meters').innerHTML = Object.keys(METERS).map(k => `<button data-v="${k}">${k}</button>`).join('');
+$('meters').onclick = e => {
+  const v = e.target.closest('button')?.dataset.v;
+  if (!v) return;
+  met.meter = v; met.acc = METERS[v].slice();
+  beat = 0; sub = 0; queue = []; light(-1);
+  press('meters', v); dots(); save(); show();
+};
+$('divs').onclick = e => {
+  const v = e.target.closest('button')?.dataset.v;
+  if (!v) return;
+  // Rest des laufenden Schlags ans neue Raster anpassen
+  if (playing && sub) { nextAt += (met.div - sub) * 60 / met.bpm / met.div; sub = 0; beat = (beat + 1) % met.acc.length; }
+  met.div = +v; press('divs', v); save();
+};
+$('sounds').onclick = e => {
+  const v = e.target.closest('button')?.dataset.v;
+  if (v) { met.sound = v; press('sounds', v); save(); }
+};
+$('dots').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const i = +b.id.slice(3), a = met.acc[i] = (met.acc[i] + 1) % 3;
+  b.classList.remove('l0', 'l1', 'l2');
+  b.classList.add('l' + a);
+  b.setAttribute('aria-label', `Schlag ${i + 1}, ${LEVELS[a]}`);
+  save();
+};
+
+const cv = $('wave'), g = cv.getContext('2d');
+function draw() {
+  requestAnimationFrame(draw);
+  const now = performance.now();
+  let age = now - tapFlash;
+  if (engine && heard && beatAt) age = Math.min(age, (now - beatAt) % (60000 / (heard * factor)));
+  if (playing) {
+    const t = ctx.currentTime - (ctx.outputLatency || 0);
+    while (queue.length && queue[0].t <= t) { const q = queue.shift(); light(q.i); if (q.level) litAt = now; }
+    age = Math.min(age, now - litAt);
+  }
+  $('glow').style.opacity = calm.matches ? 0 : Math.exp(-age / 130);
+  if (mode !== 'hear') return;
+
+  const d = devicePixelRatio || 1, w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = getComputedStyle(cv).color;
+  const n = 80, step = w / n, env = engine ? engine.env.slice(-n * 4) : [];
+  let top = 4;
+  for (const v of env) if (v > top) top = v;
+  for (let i = 0; i < n; i++) {
+    const from = env.length - (n - i) * 4;
+    let v = 0;
+    for (let k = Math.max(0, from); k < from + 4; k++) v = Math.max(v, env[k] || 0);
+    const y = Math.max(2 * d, v / top * h);
+    g.fillRect(i * step, (h - y) / 2, step * .55, y);
+  }
+}
+press('meters', met.meter); press('divs', met.div); press('sounds', met.sound);
+dots();
+setMode('hear');
+draw();
+}
+</script>
+</body>
+</html>
