@@ -14,7 +14,7 @@
 :root.hell{color-scheme:light!important;--bg:#fff;--ink:#0e1d3d;--mut:#52607c;--line:#dfe6f1;--table:#c9bcf7;--table2:#f3c3de;--tink:#0e1d3d;--tmut:#40306b;--track:#b295de;--plate:#fff;--rim:#e3eaf4;--field:#eff4fb;--go:#7a2fb0;}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
 [hidden]{display:none!important}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px;padding:0 14px;border-radius:12px}
@@ -49,7 +49,7 @@ main{overflow-y:auto;overscroll-behavior:contain}
 .job{display:flex;align-items:center;gap:10px;background:var(--field);border-radius:14px;padding:8px 8px 8px 14px;margin-bottom:8px;flex-wrap:wrap}
 .job p{flex:1 1 180px;margin:0;overflow-wrap:anywhere}.job img{width:44px;height:44px;border-radius:50%;object-fit:cover}.job button{color:var(--go);font-weight:600;padding:0 8px}
 .job.busy p small{animation:p 1.4s infinite alternate}@keyframes p{to{opacity:.4}}
-#comp{border-top:1px solid var(--line);background:var(--bg);padding:8px max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+#comp{grid-row:4;border-top:1px solid var(--line);background:var(--bg);padding:8px max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 #comp>*{max-width:900px;margin-inline:auto}
 #chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}
 #chips button{flex:none;background:var(--field);font-size:15px;min-height:44px;border-radius:22px}#chips small{color:var(--mut);margin-left:5px;font-size:14px}
@@ -57,7 +57,7 @@ main{overflow-y:auto;overscroll-behavior:contain}
 #form>input{flex:1;height:52px;border-radius:26px;border:2px solid var(--line);background:var(--bg);padding:0 18px;width:100%}
 .rnd{width:52px;height:52px;border-radius:50%;padding:0;display:grid;place-items:center;flex:none;background:var(--field)}
 .rnd.go{background:var(--grad) border-box;color:var(--goink)}.rnd.on{background:var(--m);color:#fff;animation:p .8s infinite alternate}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(140px + env(safe-area-inset-bottom,0px));margin:auto;width:fit-content;max-width:min(520px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:6px;z-index:5}
+#toast{grid-row:3;margin:8px auto max(8px,env(safe-area-inset-bottom,0px));width:fit-content;max-width:min(520px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:6px;z-index:5}
 #toast span{padding:9px 10px 9px 0}#toast button{font-weight:700;text-decoration:underline}
 dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:min(460px,calc(100% - 24px));padding:20px;max-height:92%}
 dialog::backdrop{background:#050a18b0}
@@ -71,14 +71,13 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 .seg span{display:grid;place-items:center;text-align:center;min-height:46px;padding:6px 12px;border-radius:12px;background:var(--field);border:2px solid transparent}
 .seg :checked+span{background:var(--grad) border-box;color:var(--goink)}.seg :focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
 .pri{background:var(--grad) border-box;color:var(--goink);font-weight:700;min-height:50px}.sec{background:var(--field);font-weight:600}
-.btns{display:flex;gap:8px;flex-wrap:wrap}.btns .pri{flex:1}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.btns .pri{flex:1}#e-ok{flex:1 0 100%;order:-1}#ef .sec{flex:1}
 #res{background:var(--table);color:var(--tink);border-radius:22px;padding:20px;margin-bottom:16px}
 #res strong{font:800 50px/1 var(--h);display:block}#res p{margin:8px 0 0}#res small{color:var(--tmut);font-size:15px}
 .steps{display:grid;gap:4px;margin-top:14px}.steps div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--track);padding-top:4px}
 #ver h2,#ziel h2{font-size:30px;margin-bottom:14px}#ver h2:not(:first-child){margin-top:34px}
 .ch{width:100%;height:220px;display:block}.ch text{font:13px Figtree,sans-serif;fill:var(--mut)}
 .wl{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.wl span{flex:1}
-#heute .pad{padding-bottom:110px}
 @media(min-width:860px){#heute{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:100%}.tab{padding-top:3vh}#heute .pad{width:100%;margin:0}}
 @media(max-width:380px){h1{font-size:19px}nav button{padding:0 8px;font-size:15px}}
 @media(max-height:560px){#chips{display:none}}
@@ -128,11 +127,12 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 <div id="toast" role="status" hidden><span></span><button></button></div>
 <dialog id="dlg" aria-label="Eintrag bearbeiten"><form id="ef">
  <div class="g"><label class="w">Was<input class="in" id="e-name" required maxlength="120" autocomplete="off"></label>
+ <label class="w">Stimmt etwas nicht?<input class="in" id="e-fix" maxlength="200" placeholder="z. B. es war ein ganzes Brötchen" autocomplete="off"></label>
  <label><span id="e-gl"></span><input class="in" id="e-g" inputmode="decimal" autocomplete="off"></label><label>kcal<input class="in" id="e-kcal" inputmode="numeric" required autocomplete="off"></label></div>
  <div class="btns" style="margin-bottom:16px" id="scale"></div>
  <div class="g g3" id="e-mac"><label>Eiweiß g<input class="in" id="e-p" inputmode="decimal" autocomplete="off"></label><label>Kohlenh. g<input class="in" id="e-c" inputmode="decimal" autocomplete="off"></label><label>Fett g<input class="in" id="e-f" inputmode="decimal" autocomplete="off"></label></div>
  <fieldset id="e-meal"><div class="seg" id="mealseg" role="group" aria-label="Mahlzeit"></div></fieldset>
- <div class="btns"><button type="button" class="sec" id="e-x">Abbrechen</button><button type="button" class="sec" id="e-del">Löschen</button><button class="pri">Speichern</button></div></form></dialog>
+ <p id="e-msg" class="mut" role="status" style="margin:0 0 12px"></p><div class="btns"><button type="button" class="sec" id="e-x">Abbrechen</button><button type="button" class="sec" id="e-del">Löschen</button><button class="pri" id="e-ok">Speichern</button></div></form></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -269,6 +269,7 @@ function write(path,data){
 }
 const items=d=>{const o={...(S.days[d]||{})};for(const i in pend)if(pend[i].d===d)o[i]=pend[i].v;return Object.entries(o).filter(e=>e[1]).map(([id,v])=>({id,...v})).sort((a,b)=>a.at-b.at)};
 async function put(d,id,v){
+  if(v)v={a:null,h:null,g:null,t:null,...v}; // update() mischt Felder, Weggelassenes bliebe sonst stehen
   const mine=pend[id]={d,v};render();
   await started;
   if(S.local){(S.days[d]??={})[id]=v;delete pend[id];lsSave();render();return}
@@ -333,7 +334,7 @@ function drawDay(){
   $('note').hidden=!n;$('note').textContent=n;
   $('jobs').innerHTML=jobs.map(j=>`<div class="job ${j.err?'':'busy'}">${j.url?`<img alt="" src="${j.url}">`:''}<p>${esc(j.text||'Foto')}<small class="mut" style="display:block">${esc(j.err||'Wird geschätzt …')}</small></p>${j.err?`<button data-re="${j.id}">Nochmal</button><button data-man="${j.id}">Selbst eintragen</button>`:''}<button data-x="${j.id}">${j.err?'Weg':'Abbrechen'}</button></div>`).join('');
   $('meals').innerHTML=Object.entries(SECT).map(([m,n])=>{const r=l.filter(x=>x.m===m);const op=!!open[d+m],sub=[r.length&&!op?r.length+(r.length>1?' Einträge':' Eintrag'):'',m==='b'&&r.length&&cr<1?(cr?'halb angerechnet':'nicht angerechnet'):''].filter(Boolean).join(', '),dot=`<i class="dot" style="background:var(--${m})"></i>`;
-    return`<div class="meal"><div class="mh"><h2>${r.length?`<button class="hd" data-m="${m}" aria-expanded="${op}">${dot}<span>${n}${sub?`<small class="mut">${sub}</small>`:''}</span><span class="num">${m==='b'?'+':''}${fmt(sum(r,'k'))} kcal</span><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`:`<span class="hd">${dot}<span>${n}</span></span>`}</h2><button data-add="${m}" aria-label="${n} eintragen"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>${(op?r:[]).map(x=>`<div class="sw"><button class="row" data-e="${esc(x.id)}"><span>${esc(x.n)}<small>${esc([x.a,x.t?fmt(x.t)+' min':'',x.g?fmt(x.g)+' g':'',x.h].filter(Boolean).join(' · '))}</small></span><b class="num">${fmt(x.k)}</b></button></div>`).join('')}</div>`}).join('')+(l.some(x=>open[d+x.m])&&!swiped?'<p class="mut">Nach links oder rechts wischen löscht, antippen bearbeitet.</p>':'');
+    return`<div class="meal"><div class="mh"><h2>${r.length?`<button class="hd" data-m="${m}" aria-expanded="${op}">${dot}<span>${n}${sub?`<small class="mut">${sub}</small>`:''}</span><span class="num">${m==='b'?'+':''}${fmt(sum(r,'k'))} kcal</span><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`:`<span class="hd">${dot}<span>${n}</span></span>`}</h2><button data-add="${m}" aria-label="${n} eintragen"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>${(op?r:[]).map(x=>`<div class="sw"><button class="row" data-e="${esc(x.id)}"><span>${esc(x.n)}<small>${esc([x.a,x.t?fmt(x.t)+' min':'',x.g?fmt(x.g)+' g':'',x.h].filter(Boolean).join(' · '))}</small></span><b class="num">${fmt(x.k)}</b></button></div>`).join('')}</div>`}).join('')+`<section class="meal"><div class="mh"><h2><button class="hd" data-wg="1"><i class="dot" style="background:var(--go)"></i><span>Gewicht</span><span class="num">${lastW()?fmt(S.w[d]||lastW(),1)+' kg':''}</span></button></h2><button data-wg="2" aria-label="Gewicht eintragen"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></section>`+(l.some(x=>open[d+x.m])&&!swiped?'<p class="mut">Nach links oder rechts wischen löscht, antippen bearbeitet.</p>':'');
   drawChips();
   $('txt').placeholder=pin==='b'?'z. B. 45 min Joggen':pin?MEALS[pin]+': was gab es?':'Essen oder Sport'
 }
@@ -381,6 +382,7 @@ async function toJpeg(f){
   if(/^image\/(jpeg|png|webp|gif)$/.test(f.type)&&f.size<15e6)return f;
   try{const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.88))||f}catch(e){return f}
 }
+const okItem=x=>x&&x.name&&isFinite(x.kcal)&&x.kcal!==null,conv=x=>x.type==='sport'?{n:x.name,t:+x.minutes||0,k:+x.kcal,h:x.hint,m:'b'}:{n:x.name,a:x.amount,g:x.grams,k:+x.kcal,p:x.protein,c:x.carbs,f:x.fat,h:x.hint,m:MEALS[x.meal]?x.meal:null};
 async function run(j){
   j.err='';j.ctl=new AbortController();render();
   try{
@@ -389,7 +391,7 @@ async function run(j){
     if(j.file){const lim=await sample.limits().catch(()=>null);if(!lim?.images)throw{code:'images_unavailable'};o.images=await toJpeg(j.file)}
     const kg=lastW()||S.prof?.kg,r=await sample.json(RULES+'\n\n'+(kg?'Körpergewicht: '+kg+' kg. ':'')+(j.m==='b'?'Es geht um Sport. ':'')+(j.file?'Das Foto zeigt Essen, Trinken oder eine Sportanzeige.'+(j.text?' Dazu schreibt die Person: ':''):'Die Person sagt: ')+(j.text?JSON.stringify(j.text):''),o);
     if(!jobs.includes(j))return;
-    const ok=(Array.isArray(r?.items)?r.items:[]).filter(x=>x&&x.name&&isFinite(x.kcal)&&x.kcal!==null).slice(0,20).map(x=>x.type==='sport'?{n:x.name,t:+x.minutes||0,k:+x.kcal,h:x.hint,m:'b'}:({n:x.name,a:x.amount,g:x.grams,k:+x.kcal,p:x.protein,c:x.carbs,f:x.fat,h:x.hint,m:MEALS[x.meal]?x.meal:null}));
+    const ok=(Array.isArray(r?.items)?r.items:[]).filter(okItem).slice(0,20).map(conv);
     if(!ok.length){j.err=String(r?.problem||'Darin habe ich weder Essen noch Sport erkannt.').slice(0,160);return render()}
     const n=Number.isInteger(r.day)&&r.day<0&&r.day>=-14?r.day:null;
     drop(j);add(ok,j.m==='b'?nowMeal():j.m,n!==null?plus(today(),n):j.d)
@@ -399,6 +401,8 @@ function drop(j){j.ctl?.abort();if(j.url)URL.revokeObjectURL(j.url);jobs=jobs.fi
 function submit(text,file){
   text=(text||'').trim().slice(0,1500);if(!text&&!file)return;
   const m=pin||nowMeal(),d=day();pin=null;$('txt').value='';
+  const wm=!file&&(text.match(/^(?:mein\s+)?(?:gewicht|ich wiege|gewogen)?[\s:]*(?:heute\s+)?(\d{2,3}(?:[.,]\d+)?)\s*(?:kg|kilo)\.?$/i)||text.match(/^(?:mein\s+)?(?:gewicht|ich wiege)[\s:]*(?:heute\s+)?(\d{2,3}(?:[.,]\d+)?)$/i)),wv=wm&&num(wm[1]);
+  if(wv>=30&&wv<=350){saveW(d,wv);return render()}
   const q=!file&&text.match(/^([^\d]+?)[\s,:]+(\d+(?:[.,]\d+)?)\s*(?:kcal|kalorien)$/i);
   if(q){const n=q[1].trim(),sp=ACT.some(a=>norm(a[0])===norm(n));add([{n,k:num(q[2])}],sp?'b':m,d);return render()}
   const j={id:nid(),text,file,m,d,url:file?URL.createObjectURL(file):''};jobs.push(j);run(j)
@@ -429,12 +433,30 @@ const seg=(id,name,list,v)=>$(id).innerHTML=list.map(([k,t])=>`<label><input typ
 const val=n=>document.querySelector(`input[name=${n}]:checked`)?.value;
 seg('mealseg','meal',Object.entries(MEALS),'f');
 let ed=null,b0=null;
-function openEd(x,d){ed={x,d};const sp=x.m==='b';$('e-gl').textContent=sp?'Dauer in Minuten':'Menge in g oder ml';$('e-mac').hidden=$('e-meal').hidden=sp;b0={g:(sp?x.t:x.g)||0,k:x.k||0,p:x.p||0,c:x.c||0,f:x.f||0};$('e-name').value=x.n||'';show(1);$('e-kcal').value=x.k??'';if(!sp)$('meal-'+x.m).checked=true;$('e-del').hidden=!x.id;$('dlg').showModal()}
+function openEd(x,d){ed={x,d};const sp=x.m==='b';$('e-gl').textContent=sp?'Dauer in Minuten':'Menge in g oder ml';$('e-mac').hidden=$('e-meal').hidden=sp;b0={g:(sp?x.t:x.g)||0,k:x.k||0,p:x.p||0,c:x.c||0,f:x.f||0};$('e-name').value=x.n||'';show(1);$('e-kcal').value=x.k??'';if(!sp)$('meal-'+x.m).checked=true;$('e-fix').value='';ed.g=$('e-g').value;ed.k=$('e-kcal').value;$('e-del').hidden=!x.id;edUi();$('dlg').showModal()}
+/* Neu rechnen lassen: bei einer Korrektur, bei neuem Namen oder wenn eine Menge dazukommt, zu der es kein Gewicht gab */
+const need=()=>{if(!ed||!ed.x.id||ed.skip)return false;const same=$('e-kcal').value===ed.k,n=$('e-name').value.trim();return !!$('e-fix').value.trim()||same&&!!n&&n!==ed.x.n||same&&!b0.g&&num($('e-g').value)>0};
+function edUi(msg){const b=$('e-ok'),busy=!!ed?.ctl;b.textContent=busy?'Rechnet …':need()?'Neu berechnen':'Speichern';b.disabled=busy;$('e-msg').textContent=msg??(busy?'Claude rechnet den Eintrag neu, das dauert ein paar Sekunden.':'')}
+async function recalc(m){
+  const e=ed,{x,d}=e,sp=x.m==='b',g=num($('e-g').value),n=$('e-name').value.trim(),fix=$('e-fix').value.trim(),kg=lastW()||S.prof?.kg;
+  e.ctl=new AbortController();edUi();
+  try{
+    await sampleP;if(!sample)throw{code:'off'};
+    const alt={name:x.n,amount:x.a||'',kcal:x.k,protein:x.p,carbs:x.c,fat:x.f,hint:x.h||'',[sp?'minutes':'grams']:(sp?x.t:x.g)||null};
+    const q=await sample.json(RULES+'\n\n'+(kg?'Körpergewicht: '+kg+' kg. ':'')+'Dieser Eintrag steht schon im Tagebuch: '+JSON.stringify(alt)+'\nDie Person korrigiert ihn. Bezeichnung jetzt: '+JSON.stringify(n)+(g>0&&$('e-g').value!==e.g?'. Menge jetzt: '+g+(sp?' Minuten':' g'):'')+(fix?'. Korrektur: '+JSON.stringify(fix):'')+'\nGib genau einen Eintrag zurück, mit neu berechneter Menge und neuen Nährwerten für die ganze Menge. War vorher nur ein Teil gerechnet (angebissen, halb, Rest) und gemeint ist das Ganze, nimm die volle übliche Portion. Der Name beschreibt, was wirklich gegessen wurde. Ist nur die Schreibweise anders, lass die Werte gleich.',{signal:e.ctl.signal,cache:false});
+    if(ed!==e)return;
+    const y=(Array.isArray(q?.items)?q.items:[]).filter(okItem).map(conv)[0];if(!y)throw{code:'leer'};
+    const{id,...old}=x,neu={...clean(y),m:sp?'b':m,at:x.at||Date.now()};
+    e.ctl=null;$('dlg').close();open[d+neu.m]=1;put(d,id,neu);say(neu.n+', jetzt '+fmt(neu.k)+' statt '+fmt(x.k)+' kcal','Rückgängig',()=>put(d,id,old))
+  }catch(er){if(ed!==e||er?.code==='cancelled')return;e.ctl=null;e.skip=true;edUi((ERR[er?.code]||'Das Neuberechnen hat nicht geklappt.')+' Du kannst Menge und kcal selbst anpassen und speichern.')}
+}
 const show=f=>{$('e-g').value=b0.g?fmt(b0.g*f):'';$('e-kcal').value=Math.round(b0.k*f);for(const k of'pcf')$('e-'+k).value=fmt(b0[k]*f,1)};
 $('scale').innerHTML=[[.5,'½'],[.75,'¾'],[1.5,'1½'],[2,'2×']].map(([f,t])=>`<button type="button" class="sec" style="flex:1" data-f="${f}" aria-label="Menge mal ${fmt(f,2)}">${t}</button>`).join('');
-$('scale').onclick=e=>{const f=e.target.dataset.f;if(f)show(+f)};
+$('scale').onclick=e=>{const f=e.target.dataset.f;if(f){show(+f);edUi()}};
 $('e-g').oninput=()=>{const g=num($('e-g').value);if(b0.g&&g>0){const s=$('e-g').value;show(g/b0.g);$('e-g').value=s}};
 $('e-x').onclick=()=>$('dlg').close();
+$('dlg').onclose=()=>{ed?.ctl?.abort();ed=null};
+for(const i of['e-name','e-fix','e-g','e-kcal'])$(i).addEventListener('input',()=>{if(ed&&(i==='e-name'||i==='e-fix'))ed.skip=false;edUi()});
 const del=(x,d)=>{const{id,...v}=x;put(d,id,null);say(x.n+' gelöscht','Rückgängig',()=>put(d,id,v))};
 $('e-del').onclick=()=>{const{x,d}=ed;$('dlg').close();del(x,d)};
 /* Wischen: ab 10 px waagerecht zieht die Zeile mit, ab einem Drittel der Breite wird gelöscht */
@@ -448,25 +470,26 @@ const swEnd=e=>{if(!sw||e.pointerId!==sw.id)return;const o=sw;if(!o.go){sw=null;
   o.row.style.transform=yes?`translateX(${Math.sign(o.dx)*w}px)`:'';
   setTimeout(()=>{sw=null;o.box.classList.remove('on');if(yes){const x=items(o.d).find(i=>i.id===o.row.dataset.e);if(!swiped){swiped=true;try{localStorage.setItem('tellerrand-wisch','1')}catch(e){}}if(x)del(x,o.d)}if(yes||o.late)render()},190)};
 addEventListener('pointerup',swEnd);addEventListener('pointercancel',swEnd);
-$('ef').onsubmit=e=>{e.preventDefault();const k=num($('e-kcal').value);if(!(k>=0))return $('e-kcal').focus();const{x,d}=ed,sp=x.m==='b',g=num($('e-g').value)||0,same=(x.g||0)===g&&x.k===Math.round(k);
+$('ef').onsubmit=e=>{e.preventDefault();if(ed?.ctl)return;if(need())return void recalc(val('meal'));const k=num($('e-kcal').value);if(!(k>=0))return $('e-kcal').focus();const{x,d}=ed,sp=x.m==='b',g=num($('e-g').value)||0,same=$('e-name').value.trim()===x.n&&((sp?x.t:x.g)||0)===g&&x.k===Math.round(k);
   open[d+(sp?'b':val('meal'))]=1;put(d,x.id||nid(),{...clean({n:$('e-name').value.trim(),k,[sp?'t':'g']:g,p:num($('e-p').value),c:num($('e-c').value),f:num($('e-f').value),a:same?x.a:'',h:same?x.h:''}),m:sp?'b':val('meal'),at:x.at||Date.now()});$('dlg').close()};
 
 /* ---------- Verlauf ---------- */
 function drawHist(){
   const g=goal(),ks=wkeys(),svg=$('wc'),W=svg.clientWidth||340,H=220;
-  $('wtxt').textContent=ks.length>1?`${fmt(S.w[ks.at(-1)],1)} kg, ${(x=>(x>0?'+':x<0?'−':'±')+fmt(Math.abs(x),1))(S.w[ks.at(-1)]-S.w[ks[0]])} kg seit ${toD(ks[0]).toLocaleDateString('de-DE',{day:'numeric',month:'short'})}`:'Wiege dich am besten morgens, ein- bis dreimal die Woche. Ab zwei Einträgen siehst du hier die Kurve.';
-  svg.style.display=ks.length>1?'':'none';
-  if(ks.length>1){
+  $('wtxt').textContent=ks.length>1?`${fmt(S.w[ks.at(-1)],1)} kg, ${(x=>(x>0?'+':x<0?'−':'±')+fmt(Math.abs(x),1))(S.w[ks.at(-1)]-S.w[ks[0]])} kg seit ${toD(ks[0]).toLocaleDateString('de-DE',{day:'numeric',month:'short'})}`:'Wiege dich am besten morgens, ein- bis dreimal die Woche. Mit jedem Eintrag wächst hier deine Kurve.';
+  svg.style.display=ks.length?'':'none';
+  if(ks.length){
     const v=ks.map(k=>S.w[k]),gw=S.prof&&S.prof.goal!=='hold'?S.prof.gw:0,all=gw?[...v,gw]:v,lo=Math.min(...all)-1,hi=Math.max(...all)+1,t0=+toD(ks[0]),t1=+toD(ks.at(-1));
-    const X=k=>44+(toD(k)-t0)/(t1-t0)*(W-60),Y=n=>14+(hi-n)/(hi-lo)*(H-48),pts=ks.map(k=>[X(k),Y(S.w[k])]);
-    svg.innerHTML=[lo+1,(lo+hi)/2,hi-1].map(n=>`<line x1="44" x2="${W-8}" y1="${Y(n)}" y2="${Y(n)}" stroke="var(--line)"/><text x="0" y="${Y(n)+4}">${fmt(n,1)}</text>`).join('')+(gw?`<line x1="44" x2="${W-8}" y1="${Y(gw)}" y2="${Y(gw)}" stroke="var(--s)" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-8}" y="${Y(gw)-6}" text-anchor="end">Ziel ${fmt(gw,1)} kg</text>`:'')+`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--go)" stroke-width="3" stroke-linejoin="round"/>`+pts.slice(-40).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--go)"/>`).join('')+`<text x="44" y="${H-6}">${toD(ks[0]).toLocaleDateString('de-DE',{day:'numeric',month:'short'})}</text><text x="${W-8}" y="${H-6}" text-anchor="end">${toD(ks.at(-1)).toLocaleDateString('de-DE',{day:'numeric',month:'short'})}</text>`}
+    const X=k=>44+(t1>t0?(toD(k)-t0)/(t1-t0):0)*(W-60),Y=n=>14+(hi-n)/(hi-lo)*(H-48),pts=ks.map(k=>[X(k),Y(S.w[k])]);
+    svg.innerHTML=[lo+1,(lo+hi)/2,hi-1].map(n=>`<line x1="44" x2="${W-8}" y1="${Y(n)}" y2="${Y(n)}" stroke="var(--line)"/><text x="0" y="${Y(n)+4}">${fmt(n,1)}</text>`).join('')+(gw?`<line x1="44" x2="${W-8}" y1="${Y(gw)}" y2="${Y(gw)}" stroke="var(--s)" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-8}" y="${Y(gw)-6}" text-anchor="end">Ziel ${fmt(gw,1)} kg</text>`:'')+`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--go)" stroke-width="3" stroke-linejoin="round"/>`+pts.slice(-40).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--go)"/>`).join('')+`<text x="44" y="${H-6}">${toD(ks[0]).toLocaleDateString('de-DE',{day:'numeric',month:'short'})}</text>${ks.length>1?`<text x="${W-8}" y="${H-6}" text-anchor="end">${toD(ks.at(-1)).toLocaleDateString('de-DE',{day:'numeric',month:'short'})}</text>`:''}`}
   $('wlist').innerHTML=ks.slice(-4).reverse().map(k=>`<div class="wl"><span>${dname(k)}</span><b class="num">${fmt(S.w[k],1)} kg</b><button data-w="${k}" aria-label="Gewicht vom ${dname(k)} löschen">Löschen</button></div>`).join('');
   const ds=Array.from({length:14},(_,i)=>plus(today(),i-13)),part=(d,b)=>sum(items(d).filter(x=>(x.m==='b')===b),'k'),kv=ds.map(d=>part(d,false)),bv=ds.map(d=>part(d,true)*credit(S.prof)),log=kv.filter(Boolean),T=g?.t||0,mx=Math.max(T*1.15,...kv,1),s2=$('kc'),W2=s2.clientWidth||340,bw=(W2-8)/14,Y=n=>H-28-n/mx*(H-52);
   $('ktxt').textContent=log.length?`Im Schnitt ${fmt(sum(log.map(k=>({k})),'k')/log.length)} kcal an ${log.length} ${log.length>1?'eingetragenen Tagen':'eingetragenen Tag'}${T?`, dein Ziel sind ${fmt(T)} (gestrichelt)`:''}.${bv.some(Boolean)?' Rot heißt über dem Ziel, Sport ist dabei eingerechnet.':''}`:'Noch keine Einträge in den letzten zwei Wochen.';
   s2.innerHTML=ds.map((d,i)=>`<rect x="${4+i*bw+bw*.14}" width="${bw*.72}" y="${Y(kv[i])}" height="${H-28-Y(kv[i])}" rx="3" fill="${T&&kv[i]>T+bv[i]?'var(--m)':'var(--f)'}"><title>${dname(d)}: ${fmt(kv[i])} kcal</title></rect><text x="${4+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${toD(d).toLocaleDateString('de-DE',{weekday:'short'}).slice(0,W2>500?2:1)}</text>`).join('')+(T?`<line x1="0" x2="${W2}" y1="${Y(T)}" y2="${Y(T)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`:'')
 }
 const roH=new ResizeObserver(()=>{if(tab==='ver')render()});roH.observe($('ver'));
-$('wf').onsubmit=async e=>{e.preventDefault();const k=num($('wkg').value);if(!(k>=30&&k<=350))return say('Bitte ein Gewicht zwischen 30 und 350 kg eintragen.');$('wkg').value='';if(await putDoc('weights',{w:{[today()]:Math.round(k*10)/10}})){fill();say('Gewicht gespeichert, dein Tagesziel ist angepasst.')}};
+async function saveW(d,k){k=Math.round(k*10)/10;const old=S.w[d]??null;if(await putDoc('weights',{w:{[d]:k}})){fill();say(fmt(k,1)+' kg gespeichert'+(d===today()?'':' ('+dname(d)+')'),'Rückgängig',()=>putDoc('weights',{w:{[d]:old}}))}}
+$('wf').onsubmit=e=>{e.preventDefault();const k=num($('wkg').value);if(!(k>=30&&k<=350))return say('Bitte ein Gewicht zwischen 30 und 350 kg eintragen.');$('wkg').value='';saveW(today(),k)};
 $('wlist').onclick=e=>{const k=e.target.dataset.w;if(k){const v=S.w[k];putDoc('weights',{w:{[k]:null}});say('Gewicht gelöscht','Rückgängig',()=>putDoc('weights',{w:{[k]:v}}))}};
 
 /* ---------- Ziel ---------- */
@@ -509,7 +532,7 @@ document.querySelector('nav').onclick=e=>{const t=e.target.dataset.t;if(t)go(t)}
 $('mode').onclick=()=>{$('mode').textContent=document.documentElement.classList.toggle('hell')?'Zurück zum Nachtmodus':'Heller Modus bis zum nächsten Öffnen'};
 $('cta').onclick=()=>go('ziel');
 $('prev').onclick=()=>{sel=plus(day(),-1);render()};$('next').onclick=()=>{sel=plus(day(),1);if(sel>=today())sel=null;render()};
-$('meals').onclick=e=>{const b=e.target.closest('button');if(!b||Date.now()<noClick)return;if(b.dataset.m){const k=day()+b.dataset.m;open[k]=!open[k];drawDay();document.querySelector(`[data-m=${b.dataset.m}]`)?.focus({preventScroll:true});return}if(b.dataset.add){pin=pin===b.dataset.add?null:b.dataset.add;drawDay();$('txt').focus()}else{const x=items(day()).find(i=>i.id===b.dataset.e);if(x)openEd(x,day())}};
+$('meals').onclick=e=>{const b=e.target.closest('button');if(!b||Date.now()<noClick)return;if(b.dataset.wg){go('ver');draw();if(b.dataset.wg==='2')$('wkg').focus();return}if(b.dataset.m){const k=day()+b.dataset.m;open[k]=!open[k];drawDay();document.querySelector(`[data-m=${b.dataset.m}]`)?.focus({preventScroll:true});return}if(b.dataset.add){pin=pin===b.dataset.add?null:b.dataset.add;drawDay();$('txt').focus()}else{const x=items(day()).find(i=>i.id===b.dataset.e);if(x)openEd(x,day())}};
 $('jobs').onclick=e=>{const b=e.target.dataset,j=jobs.find(x=>x.id===(b.re||b.man||b.x));if(!j)return;if(b.re)run(j);else if(b.man){const{text,m,d}=j;drop(j);openEd({n:text,m},d)}else drop(j)};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=picks[b.dataset.i],m=pin||nowMeal();$('txt').value='';pin=null;add([{...x,m:x.m==='b'?'b':null}],m==='b'?nowMeal():m)};
 $('txt').oninput=drawChips;
