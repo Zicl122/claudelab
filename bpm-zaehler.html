@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>BPM-Zähler</title>
-<meta name="claude:search" content="Ein BPM-Zähler mit drei Bereichen. Er hört über das Mikrofon Musik und zeigt das Tempo in Schlägen pro Minute, misst das Tempo durch Antippen einer großen Trommel, auch parallel zum Zuhören, und spielt als Metronom verschiedene Taktarten mit Betonungen, Triolen und Schlagzeugklang. Auch bekannt als BPM counter, Tempo-Erkennung, beat detector, tap tempo, metronome.">
+<meta name="claude:search" content="Ein BPM-Zähler mit drei Bereichen. Er hört über das Mikrofon Musik und zeigt das Tempo in Schlägen pro Minute, misst das Tempo durch Antippen einer großen Trommel, auch parallel zum Zuhören, und spielt als Metronom verschiedene Taktarten, deren Tempo man durch Drehen am Trommelrand einstellt, mit Betonungen, Triolen und Schlagzeugklang. Auch bekannt als BPM counter, Tempo-Erkennung, beat detector, tap tempo, metronome.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600&display=swap">
 <style>
@@ -23,6 +23,11 @@ button:focus-visible{outline:3px solid var(--beat);outline-offset:4px}
 #drum{position:relative;width:min(84vw,46vh,440px);min-width:240px;aspect-ratio:1;border-radius:50%;background:none;padding:0;container-type:inline-size;user-select:none;-webkit-user-select:none}
 #drum svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #glow{opacity:0}
+#grip{display:none}
+[data-mode=metro] #grip{display:inline}
+[data-mode=metro] #drum{touch-action:none;cursor:grab}
+[data-mode=metro] #drum::before{content:"";position:absolute;inset:-14px;border-radius:50%}
+#drum.turning{cursor:grabbing}
 #face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--print)}
 #num{font:700 43cqw/.85 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
 #unit{font-weight:600;font-size:max(15px,5cqw);color:var(--soft);margin-top:3cqw}
@@ -40,7 +45,6 @@ button:focus-visible{outline:3px solid var(--beat);outline-offset:4px}
 #modes{width:min(100%,440px)}
 #metro{width:min(100%,520px);display:grid;gap:8px}
 h2{font:600 16px/1.3 Barlow,system-ui,sans-serif;margin:10px 0 0}
-#tempo{width:100%;height:44px;margin:0;accent-color:var(--beat);cursor:pointer}
 #dots{justify-self:center;display:flex;flex-wrap:wrap;justify-content:center}
 #meters button{flex:1 1 0;padding:0 2px}
 #dots button{width:46px;height:52px;padding:0;background:none;display:grid;place-items:center;border-radius:14px}
@@ -60,8 +64,8 @@ h2{font:600 16px/1.3 Barlow,system-ui,sans-serif;margin:10px 0 0}
 <defs><linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfa"/><stop offset=".5" stop-color="#a9a7a3"/><stop offset="1" stop-color="#dedcd8"/></linearGradient></defs>
 <circle cx="104" cy="106" r="95" fill="#000" opacity=".22"/>
 <circle cx="100" cy="100" r="95" fill="var(--shell)"/>
-<g id="lugs"></g>
 <circle cx="100" cy="100" r="86" fill="none" stroke="url(#chrome)" stroke-width="7"/>
+<g id="rim"><g id="lugs"></g><g id="grip"></g></g>
 <circle cx="100" cy="100" r="82.5" fill="var(--head)"/>
 <circle cx="100" cy="100" r="76" fill="none" stroke="#23110d" stroke-opacity=".13"/>
 <circle id="glow" cx="100" cy="100" r="78" fill="none" stroke="var(--beat)" stroke-width="9"/>
@@ -81,8 +85,7 @@ h2{font:600 16px/1.3 Barlow,system-ui,sans-serif;margin:10px 0 0}
 <p id="status" role="status"></p>
 <div class="row"><button id="take">Tempo ins Metronom übernehmen</button></div>
 <section id="metro" aria-label="Metronom" hidden>
-<input type="range" id="tempo" min="30" max="300" step="1" aria-label="Tempo">
-<div id="dots" role="group" aria-label="Schläge im Takt"></div>
+<h2>Schläge, antippen für betont oder stumm</h2><div id="dots" role="group" aria-label="Schläge im Takt"></div>
 <h2>Taktart</h2><div class="seg" id="meters" role="group" aria-label="Taktart"></div>
 <h2>Unterteilung je Schlag</h2><div class="seg" id="divs" role="group" aria-label="Unterteilung"><button data-v="1">Keine</button><button data-v="2">Zweier</button><button data-v="3">Triolen</button><button data-v="4">Vierer</button></div>
 <h2>Klang</h2><div class="seg" id="sounds" role="group" aria-label="Klang"><button data-v="click">Klick</button><button data-v="wood">Holz</button><button data-v="kit">Schlagzeug</button></div>
@@ -253,6 +256,10 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const say = t => { if ($('status').textContent !== t) $('status').textContent = t; };
 $('lugs').innerHTML = Array.from({length: 8}, (_, i) => `<rect x="95" y="3.5" width="10" height="14" rx="3" fill="url(#chrome)" transform="rotate(${i * 45 + 22.5} 100 100)"/>`).join('');
 
+$('grip').innerHTML = Array.from({length: 48}, (_, i) => `<path d="M100 11.5v5" stroke="#23110d" stroke-opacity=".55" stroke-width="1.6" transform="rotate(${i * 7.5} 100 100)"/>`).join('')
+  + '<circle cx="100" cy="11" r="7" fill="var(--beat)" stroke="#23110d" stroke-width="2"/>';
+const TURN = 6; // Grad je Schlag pro Minute, eine volle Umdrehung sind 60
+
 // Taktarten mit Grundbetonung je Schlag: 2 betont, 1 normal, 0 stumm
 const METERS = {
   '2/4': [2, 1], '3/4': [2, 1, 1], '4/4': [2, 1, 1, 1], '5/4': [2, 1, 1, 2, 1],
@@ -262,7 +269,7 @@ const LEVELS = ['stumm', 'normal', 'betont'];
 const HINTS = {
   hear: 'Starte das Zuhören. Du kannst dabei auf der Trommel mittippen und vergleichen.',
   tap: 'Tippe im Takt auf die Trommel.',
-  metro: 'Tippe auf die Punkte, um Schläge zu betonen oder stumm zu schalten. Tippen auf die Trommel setzt das Tempo.'
+  metro: 'Dreh außen am Trommelrand, um das Tempo einzustellen. In der Mitte kannst du es antippen.'
 };
 const met = {bpm: 100, meter: '4/4', acc: METERS['4/4'].slice(), div: 1, sound: 'click'};
 try {
@@ -272,7 +279,7 @@ try {
 } catch {}
 const save = () => { try { localStorage.setItem('bpm-metronom', JSON.stringify(met)); } catch {} };
 
-let mode = 'hear', heard = null, tapped = null, factor = 1, taps = [], tapFlash = -1e9, beatAt = 0;
+let turn = null, mode = 'hear', heard = null, tapped = null, factor = 1, taps = [], tapFlash = -1e9, beatAt = 0;
 let ctx, stream, node, source, engine, lock, timer, starting = false;
 let out, noise, playing = false, nextAt = 0, beat = 0, sub = 0, queue = [], lit = -1, litAt = -1e9;
 
@@ -288,7 +295,7 @@ function show() {
   $('half').disabled = !v || v / 2 < 30;
   $('dbl').disabled = !v || v * 2 > 400;
   $('take').disabled = !v;
-  $('tempo').value = met.bpm;
+  $('rim').setAttribute('transform', m ? `rotate(${met.bpm * TURN} 100 100)` : '');
   $('go').textContent = mode === 'tap' ? 'Neu anfangen' : engine || playing ? 'Stopp' : m ? 'Start' : 'Zuhören';
 }
 
@@ -465,7 +472,9 @@ function light(i) {
 function setMode(m) {
   if (m !== mode && ctx) halt();
   mode = m; factor = 1; taps = [];
+  turn = null; $('drum').classList.remove('turning');
   document.body.dataset.mode = m;
+  $('drum').setAttribute('aria-label', m === 'metro' ? 'Trommel, am Rand drehen oder Pfeiltasten für das Tempo, in der Mitte antippen' : 'Trommel, im Takt antippen');
   press('modes', m);
   $('metro').hidden = m !== 'metro';
   $('row').hidden = $('take').hidden = m === 'metro';
@@ -483,13 +492,40 @@ $('go').onclick = () => {
   else if (!starting) listen();
 };
 $('take').onclick = () => { const v = current(); setMode('metro'); setTempo(v); };
-$('drum').onpointerdown = e => { if (e.button === 0) tap(); };
-$('drum').onkeydown = e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); tap(); } };
+// Drehen am Rand: Winkeländerung um die Trommelmitte wird zu Tempo
+function polar(e) {
+  const b = $('drum').getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2;
+  return {angle: Math.atan2(y, x) * 180 / Math.PI, dist: Math.hypot(x, y) / (b.width / 2)};
+}
+$('drum').onpointerdown = e => {
+  if (e.button !== 0 || turn) return;
+  const p = polar(e);
+  if (mode !== 'metro' || p.dist < .78) { tap(); return; }
+  turn = {id: e.pointerId, angle: p.angle, bpm: met.bpm};
+  taps = [];
+  $('drum').classList.add('turning');
+  try { $('drum').setPointerCapture(e.pointerId); } catch {}
+};
+$('drum').onpointermove = e => {
+  if (!turn || e.pointerId !== turn.id) return;
+  const {angle, dist} = polar(e);
+  if (dist < .15) return; // nahe der Mitte ist der Winkel zu unruhig
+  const step = ((angle - turn.angle + 540) % 360) - 180;
+  turn.angle = angle;
+  turn.bpm = Math.max(30, Math.min(300, turn.bpm + step / TURN));
+  if (Math.round(turn.bpm) !== met.bpm) setTempo(turn.bpm);
+};
+$('drum').onpointerup = $('drum').onpointercancel = $('drum').onlostpointercapture = e => {
+  if (turn?.id === e.pointerId) { turn = null; $('drum').classList.remove('turning'); }
+};
+$('drum').onkeydown = e => {
+  const dir = {ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1}[e.key];
+  if (dir && mode === 'metro') { e.preventDefault(); setTempo(met.bpm + dir); return; }
+  if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); tap(); } };
 $('half').onclick = () => { factor /= 2; show(); };
 $('dbl').onclick = () => { factor *= 2; show(); };
 $('minus').onclick = () => setTempo(met.bpm - 1);
 $('plus').onclick = () => setTempo(met.bpm + 1);
-$('tempo').oninput = e => setTempo(+e.target.value);
 $('meters').innerHTML = Object.keys(METERS).map(k => `<button data-v="${k}">${k}</button>`).join('');
 $('meters').onclick = e => {
   const v = e.target.closest('button')?.dataset.v;
